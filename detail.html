@@ -1,0 +1,1473 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" style="display:block;padding:12px 16px;background:#2C4530;color:#fff;font-weight:700;text-decoration:none">← Kembali ke daftar belanja</a>
+<title>SPK Gudang XYZ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sidebar navigasi + satu panel konten per tab; di ponsel sidebar jadi tab horizontal. Warna: beige hangat + hijau sage. */
+:root{
+  --bg:#E9E0C9; --surface:#F6F0DF; --surface2:#E0D6BA; --ink:#262C1E; --muted:#5E6652; --line:#D2C8AA;
+  --green:#3F5E3C; --green-d:#2C4530; --sage:#8FA683; --sage-l:#CDD6B8; --on-green:#F6F0DF;
+  --warn:#8F610F; --warn-bg:#EEDDA9; --crit:#9C3F2B; --crit-bg:#EACBB9; --ok-bg:#D0DBBE;
+  --s1:#2F5233; --s2:#B08A2E; --s3:#B5573C; --s4:#4C7C8A; --s5:#7A5A7A; --s6:#8A7B5A;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;margin:0}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--line);background:var(--surface2)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--green);color:var(--on-green);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.brand small{color:var(--muted);font-size:12px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+nav a svg{flex:none}
+nav a:hover{background:var(--sage-l);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--green);color:var(--on-green)}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.5}
+.side-foot b{color:var(--ink)}
+.card.flat{background:var(--bg)}
+
+main{min-width:0;padding:34px 40px 60px;max-width:1180px;width:100%}
+.panel[hidden]{display:none}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.025em;margin:6px 0 6px;font-weight:800;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+h3{font-size:14px;margin:0;font-weight:700}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:var(--sage-l);font-size:12.5px;font-weight:600;color:var(--green-d)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.g12{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stack{display:flex;flex-direction:column;gap:16px}
+.mt{margin-top:16px}
+
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
+.kpi .l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.kpi .d{font-size:13px;color:var(--muted)}
+.kpi.hero{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.kpi.hero .l,.kpi.hero .d{color:var(--on-green);opacity:.82}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--green-d)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.crit{background:var(--crit-bg);color:var(--crit)}
+.pill.neutral{background:var(--surface2);color:var(--muted)}
+
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.rrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center}
+.badge{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-weight:800;font-size:15px}
+.rrow.first .badge{background:var(--green);color:var(--on-green)}
+.rname{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rname b{font-size:15px}
+.rname span{font-size:12.5px;color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--sage);transition:width .35s ease}
+.rrow.first .bar i{background:var(--green)}
+.score{font-weight:800;font-size:18px;min-width:56px;text-align:right}
+.delta{font-size:11.5px;font-weight:700;display:block;text-align:right;color:var(--muted)}
+.delta.up{color:var(--green)} .delta.down{color:var(--crit)}
+
+/* weights */
+.wlist{display:flex;flex-direction:column;gap:13px;margin-top:16px}
+.wrow .t{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
+.wrow .t b{font-weight:700}
+.wrow .t span{font-weight:800}
+.wrow .bar{margin-top:0;height:8px}
+.wrow .bar i{background:var(--green)}
+
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);color:var(--ink);font-size:13.5px;line-height:1.5}
+.note svg{flex:none;color:var(--warn);margin-top:2px}
+.note.green{background:var(--sage-l)}
+.note.green svg{color:var(--green)}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px -6px 0;padding:0 6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.hl{background:var(--sage-l)}
+.mono{font-variant-numeric:tabular-nums}
+
+/* simulation controls */
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin-bottom:12px}
+.slider label{font-size:13.5px;font-weight:600}
+.slider output{font-weight:800;text-align:right;font-size:14px}
+.slider input{grid-column:1/-1;width:100%;accent-color:var(--green);margin:0}
+.btn{font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.btn[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.field{width:78px;font:inherit;font-weight:700;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.step button{font:inherit;font-weight:800;width:26px;height:28px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.step button:hover{background:var(--surface2)}
+.step span{min-width:24px;text-align:center;font-weight:800}
+.sim td{vertical-align:middle;padding:9px 8px}
+
+/* chart */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--font);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-weight:600}
+.legend i{width:12px;height:4px;border-radius:2px;display:inline-block}
+
+.mat td,.mat th{text-align:center;padding:9px 8px}
+.mat td:first-child,.mat th:first-child{text-align:left}
+
+.cause{display:flex;flex-direction:column;gap:6px}
+.cause h3{color:var(--green-d)}
+.cause p{margin:0;font-size:13px;color:var(--muted)}
+.cause .ver{font-size:12.5px;color:var(--ink)}
+.cause .ver b{color:var(--green)}
+
+.tl{display:flex;flex-direction:column;gap:0;margin-top:16px}
+.tl div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.tl div::before{content:"";position:absolute;left:6px;top:16px;bottom:-2px;width:2px;background:var(--line)}
+.tl div:last-child::before{display:none}
+.tl i{width:14px;height:14px;border-radius:50%;background:var(--green);margin-top:4px;outline:4px solid var(--surface);position:relative}
+.tl b{font-size:14px}
+.tl .wk{font-size:12px;font-weight:700;color:var(--green);margin-left:8px}
+.tl p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+.feas{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.feas .bar{height:14px}
+.feas .win .bar i{background:var(--green)}
+.feas .bar i{background:var(--sage)}
+
+@media (max-width:1020px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g21,.g12,.g2{grid-template-columns:minmax(0,1fr)}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  main{padding:26px 24px 60px}
+}
+@media (max-width:820px){
+  .app{display:block}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface2);z-index:20}
+  .side{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:15;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .brand small,.side-foot,.brand div{display:none}
+  .logo{width:36px;height:36px}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;min-width:0;scrollbar-width:none}
+  nav a{white-space:nowrap;padding:8px 12px}
+  main{padding-top:22px;padding-bottom:50px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (max-width:520px){
+  .g4{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:25px}
+  .card{padding:18px}
+  .rrow{grid-template-columns:30px minmax(0,1fr) auto;gap:10px}
+}
+
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+.pc .nm{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pc .pr{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.pc .pr small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pc svg{width:100%;height:38px;display:block}
+.pc .cap{font-size:12px;color:var(--muted)}
+.insights{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.ins{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ins:last-child{border-bottom:0;padding-bottom:0}
+.ins p{margin:0;font-size:13.5px;color:var(--ink)}
+.src{font-size:12.5px;color:var(--muted);line-height:1.6}
+.src a{color:var(--green-d);font-weight:600}
+@media (max-width:1020px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pcards{grid-template-columns:minmax(0,1fr)}.ins{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.field.sm{width:60px}
+.field.cell{width:80px;padding:6px 6px;font-size:13px}
+#heat-table td,#heat-table th{padding:9px 7px}
+#heat-table td:first-child{min-width:172px}
+#heat-table th small{display:block}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{accent-color:var(--green);width:16px;height:16px}
+#heat-table td.hc{transition:background .2s}
+#heat-table td.cheap input{font-weight:800;color:var(--green-d)}
+#heat-table td.cheap::before{content:"★";color:var(--green);font-size:11px;margin-right:4px}
+#heat-table td,#heat-table th{vertical-align:middle}
+.rec{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+.rec .nm{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rec .cap{font-size:12.5px;color:var(--muted)}
+.mini{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mini>div{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px}
+.mini .bar{height:7px;margin:0}
+.recs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.qrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.qrow label{font-size:13.5px}
+.inl{display:inline-flex;gap:6px;align-items:center}
+.chipb{font:inherit;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chipb[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.stoplist{display:flex;flex-direction:column;gap:0;margin-top:12px}
+.stop{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.stop::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.dot{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center;font-weight:800;font-size:13px}
+.dot.s{background:var(--s3)}
+.buy{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.buy b{color:var(--ink)}
+.ctlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.ctlgrid .slider{margin-bottom:8px}
+.hint{display:flex}
+@media (max-width:1020px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.ctlgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.recs{grid-template-columns:minmax(0,1fr)}.mini>div{grid-template-columns:80px minmax(0,1fr) 34px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16 0 10-6 16-15 16z"/><path d="M5 21c2-5 5-8 9-10"/></svg></div>
+      <div><b>SPK Gudang</b><small>Ayam Goreng XYZ</small></div>
+    </div>
+    <nav id="nav" aria-label="Menu dashboard"></nav>
+    <div class="side-foot"><b>Kelompok 4</b><br>Metode AHP–TOPSIS<br>Data wawancara 24 Nov 2026</div>
+  </aside>
+
+  <main>
+    <!-- RINGKASAN -->
+    <section class="panel" id="p-ringkasan">
+      <div class="top">
+        <div>
+          <div class="eyebrow">Dashboard prioritas pengadaan</div>
+          <h1>Bahan apa yang dibeli lebih dulu?</h1>
+          <p class="lead">Peringkat lima bahan makanan di Rumah Makan Ayam Goreng XYZ berdasarkan lima kriteria, dihitung dengan AHP dan TOPSIS.</p>
+        </div>
+        <span class="tag">Data per 24 Nov 2026</span>
+      </div>
+
+      <div class="grid g4">
+        <div class="card kpi"><span class="l">Alternatif × Kriteria</span><span class="v num">5 × 5</span><span class="d">bahan dinilai pada 5 kriteria</span></div>
+        <div class="card kpi"><span class="l">Konsistensi AHP (CR)</span><span class="v num" id="k-cr">0,025</span><span class="d"><span class="pill ok">Konsisten</span> batas ≤ 0,10</span></div>
+        <div class="card kpi hero"><span class="l">Prioritas utama</span><span class="v" id="k-top">Daging ayam</span><span class="d num" id="k-topd">Nilai preferensi 0,887</span></div>
+        <div class="card kpi"><span class="l">Kestabilan ±20%</span><span class="v num" id="k-stab">11 / 11</span><span class="d">skenario, urutan tidak berubah</span></div>
+      </div>
+
+      <div class="grid g21 mt">
+        <div class="card">
+          <h2>Peringkat TOPSIS</h2>
+          <p class="sub">Semakin dekat ke 1, semakin didahulukan.</p>
+          <div class="rank" id="rank-base"></div>
+        </div>
+        <div class="card">
+          <h2>Bobot kriteria (AHP)</h2>
+          <p class="sub">Dampak kekurangan dan urgensi stok paling menentukan.</p>
+          <div class="wlist" id="w-base"></div>
+        </div>
+      </div>
+
+      <div class="note mt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>Peringkat adalah alat bantu, bukan perintah beli. Keputusan akhir tetap di tangan manusia dengan mempertimbangkan stok fisik, anggaran, tanggal kedaluwarsa, pemasok, kualitas, dan kehalalan.</div>
+      </div>
+    </section>
+
+    <!-- AHP -->
+    <section class="panel" id="p-bobot" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Pembobotan kriteria</div>
+          <h1>Bobot AHP dan uji konsistensi</h1>
+          <p class="lead">Penilaian berpasangan dari Kepala Gudang dan Kepala Dapur (skala Saaty 1–9) diubah menjadi bobot, lalu diuji konsistensinya.</p>
+        </div>
+        <span class="pill ok" id="ahp-status">CR ≤ 0,10 · Konsisten</span>
+      </div>
+
+      <div class="card">
+        <h2>Hierarki keputusan</h2>
+        <p class="sub">Tujuan, 5 kriteria benefit, dan 5 alternatif. Skor tinggi berarti prioritas pengadaan tinggi.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Kode</th><th>Kriteria</th><th>Definisi operasional</th><th class="n">Bobot</th></tr></thead>
+          <tbody id="crit-table"></tbody>
+        </table></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card">
+          <h2>Matriks perbandingan berpasangan</h2>
+          <p class="sub">Segitiga bawah adalah kebalikan dari segitiga atas.</p>
+          <div class="tw"><table class="mat" id="pair"></table></div>
+        </div>
+        <div class="card">
+          <h2>Uji konsistensi</h2>
+          <p class="sub">n = 5, RI = 1,12</p>
+          <div class="tw"><table id="cons"></table></div>
+          <div class="note green mt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <div>CR di bawah 0,10 berarti penilaian ahli dapat dipakai. Bila CR melebihi batas, penilaian diulang.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULASI -->
+    <section class="panel" id="p-simulasi" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Simulasi</div>
+          <h1>Ubah bobot dan stok, lihat peringkat berubah</h1>
+          <p class="lead">Geser bobot atau perbarui stok. Skor C1 dihitung dari sisa hari stok, lalu TOPSIS dihitung ulang saat itu juga.</p>
+        </div>
+        <div class="row" id="presets">
+          <button class="btn" data-preset="base" aria-pressed="true">Kondisi dasar</button>
+          <button class="btn" data-preset="u1" aria-pressed="false">Stok beras ditambah</button>
+          <button class="btn" data-preset="u2" aria-pressed="false">Stok ayam ditambah</button>
+        </div>
+      </div>
+
+      <div class="grid g12">
+        <div class="stack">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <h2>Bobot kriteria</h2>
+              <button class="btn" id="reset-w">Reset ke AHP</button>
+            </div>
+            <p class="sub" style="margin-bottom:14px">Total dinormalisasi otomatis menjadi 100%.</p>
+            <div id="sliders"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+              <div><h2>Hasil peringkat</h2><p class="sub">Panah membandingkan dengan peringkat dasar.</p></div>
+              <span class="pill neutral" id="sim-state">Kondisi dasar</span>
+            </div>
+            <div class="rank" id="rank-sim"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Perbarui stok dan skor</h2>
+        <p class="sub">Mengubah stok menghitung ulang skor C1 otomatis (sisa ≤ 1,5 hari = 5, ≤ 3 hari = 4, ≤ 4,5 hari = 3, ≤ 7 hari = 2, lebih dari itu = 1). Semua skor C1–C5 juga bisa diubah langsung dengan tombol + dan −.</p>
+        <div class="tw"><table class="sim">
+          <thead><tr><th>Bahan</th><th class="n">Stok</th><th class="n">Pakai / minggu</th><th class="n">Sisa hari</th><th class="c">C1</th><th class="c">C2</th><th class="c">C3</th><th class="c">C4</th><th class="c">C5</th></tr></thead>
+          <tbody id="sim-rows"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card mt">
+        <h2>Sebaran stok dan prioritas</h2>
+        <p class="sub">Scatter plot sisa stok (hari) terhadap nilai preferensi. Titik bergerak mengikuti angka yang kamu ubah di atas.</p>
+        <div id="sim-scatter" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- SENSITIVITAS -->
+    <section class="panel" id="p-sensitivitas" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Analisis sensitivitas</div>
+          <h1>Urutan tahan terhadap perubahan bobot ±20%</h1>
+          <p class="lead">Setiap bobot dinaikkan atau diturunkan 20% secara bergantian, lalu dinormalisasi ulang. Ada 11 skenario termasuk kondisi dasar.</p>
+        </div>
+        <span class="pill ok">11 dari 11 skenario tetap</span>
+      </div>
+
+      <div class="card">
+        <h2>Nilai preferensi pada 11 skenario</h2>
+        <p class="sub">Garis tidak saling menyilang, jadi urutan tidak pernah berubah.</p>
+        <div id="sens-chart" style="margin-top:12px"></div>
+        <div class="legend" id="sens-legend"></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card kpi"><span class="l">Selisih peringkat 1–2 terkecil</span><span class="v num">0,036</span><span class="d">terjadi pada S4 (C2 +20%), masih positif</span></div>
+        <div class="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div><b>Keterbatasan.</b> Uji ini hanya mengubah bobot. Skor pada matriks keputusan dianggap tetap, jadi perubahan stok perlu diuji di tab Simulasi.</div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Tabel skenario</h2>
+        <div class="tw"><table id="sens-table"></table></div>
+      </div>
+    </section>
+
+    <!-- LAPANGAN -->
+    <section class="panel" id="p-lapangan" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Kondisi lapangan</div>
+          <h1>Pengadaan saat ini bergantung pada satu orang</h1>
+          <p class="lead">Hasil wawancara dengan Bapak Hendra Wijaya (Kepala Gudang) dan Ibu Sri Wahyuni (Kepala Dapur) pada 24 November 2026.</p>
+        </div>
+      </div>
+
+      <div class="grid g4">
+        <div class="card kpi"><span class="l">Stok habis mendadak</span><span class="v num">6×</span><span class="d">dalam 3 bulan, ±2 per bulan</span></div>
+        <div class="card kpi"><span class="l">Pembelian darurat</span><span class="v num">9×</span><span class="d">harga ±10–15% lebih mahal</span></div>
+        <div class="card kpi"><span class="l">Bahan terbuang</span><span class="v num">4×</span><span class="d">kerugian ±Rp1.350.000</span></div>
+        <div class="card kpi"><span class="l">Selisih catatan vs fisik</span><span class="v num">8–12%</span><span class="d">cek fisik hanya 1× per minggu</span></div>
+      </div>
+
+      <div class="card mt">
+        <h2>Stok dan pemakaian per bahan</h2>
+        <p class="sub">Sisa hari = stok ÷ (pemakaian per minggu ÷ 7).</p>
+        <div class="tw"><table id="stock-table"></table></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card">
+          <h2>Catatan kejadian nyata</h2>
+          <p class="sub">September–November 2026</p>
+          <div class="tw"><table id="incident-table"></table></div>
+        </div>
+        <div class="card">
+          <h2>Tiga kelemahan keputusan manual</h2>
+          <div class="stack" style="margin-top:14px;gap:14px" id="weak"></div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Akar masalah (fishbone)</h2>
+        <p class="sub">Belum ada mekanisme keputusan yang terstandar dan terdokumentasi, sehingga kendali terpusat pada satu individu.</p>
+        <div class="grid g3 mt" id="fish"></div>
+      </div>
+    </section>
+
+
+    <!-- PASAR -->
+    <section class="panel" id="p-pasar" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Tren pasar · Kota Medan</div>
+          <h1>Harga bahan dapur di pasar Medan</h1>
+          <p class="lead">Pergerakan harga lima bahan (dan bumbu pendukungnya) sepanjang periode pengamatan, serta pasar-pasar tempat bahan itu bisa dicari.</p>
+        </div>
+        <span class="tag">Data terbaru: 26 Nov 2026</span>
+      </div>
+
+      <div class="note green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>Harga adalah rata-rata Kota Medan dari SIMPANG (Dinas Ketahanan Pangan, Pertanian dan Perikanan). Datanya diperbarui dengan jeda beberapa hari dan belum tersedia per pasar. Pakai sebagai indikasi tren, bukan harga beli di pasar tertentu.</div>
+      </div>
+
+      <div class="pcards mt" id="pcards"></div>
+
+      <div class="card mt">
+        <h2>Perubahan harga sejak 21 September</h2>
+        <p class="sub">Indeks 100 = harga pada 21 Sep 2026. Jarak titik mengikuti selisih tanggal data.</p>
+        <div id="price-chart" style="margin-top:12px"></div>
+        <div class="legend" id="price-legend"></div>
+      </div>
+
+      <div class="stack mt">
+        <div class="card">
+          <h2>Harga per tanggal data</h2>
+          <p class="sub">Rupiah per kg. Strip berarti tidak dicantumkan pada tanggal itu.</p>
+          <div class="tw"><table id="price-table"></table></div>
+        </div>
+        <div class="card">
+          <h2>Bacaan tren</h2>
+          <div class="insights" id="insights"></div>
+        </div>
+      </div>
+
+      <div class="stack mt">
+        <div class="card">
+          <h2>Sebaran pasar di Kota Medan</h2>
+          <p class="sub">Scatter plot posisi pasar (garis bujur dan lintang) terhadap Jl. Iskandar Muda.</p>
+          <div id="market-scatter" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2>Pasar terdekat</h2>
+          <p class="sub">Jarak garis lurus dari Jl. Iskandar Muda (titik tengah jalan, perkiraan).</p>
+          <div class="tw"><table id="market-table"></table></div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Sumber data</h2>
+        <p class="src">Harga bulanan: <a href="https://kliksumut.com/harga-bahan-pokok-hari-ini-di-kota-medan-30-november-2026-cabai-merah-rp64-900-per-kg-daging-sapi-tembus-rp142-ribu/" target="_blank" rel="noopener">SIMPANG Kota Medan via Kliksumut</a> (21 Sep, 29 Sep, 28 Okt, 12 Nov, 26 Nov 2026). Harga tepung: <a href="https://journalarta.com/news/2026/09/12/harga-sembako-medan/" target="_blank" rel="noopener">PIHPS Bank Indonesia via JournalArta</a> (11 Sep 2026). Lokasi pasar: Google Maps. Harga daging ayam dan minyak goreng antar-sumber bisa berbeda karena sampel pasar dan jenis produk yang dipantau tidak sama.</p>
+      </div>
+    </section>
+
+
+    <!-- HARGA PER PASAR -->
+    <section class="panel" id="p-harga" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Harga dan kualitas per pasar</div>
+          <h1>Di pasar mana tiap bahan paling pas?</h1>
+          <p class="lead">Bandingkan harga, kualitas, dan jarak ke restoran untuk tujuh pasar di Kota Medan. Ubah angkanya dan semua tab ikut berubah.</p>
+        </div>
+        <button class="btn" id="reset-prices">Kembalikan ke asumsi awal</button>
+      </div>
+
+      <div class="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div><b>Harga per pasar belum tersedia dari sumber resmi.</b> Angka awal adalah harga acuan Kota Medan dikalikan faktor pasar. Faktor itu perkiraan dari ulasan pengunjung (Lau Cih dan Pusat Pasar disebut murah untuk jumlah besar, Sei Sikambing dan Pasar Pagi lebih murah dari pasar lain, Sunggal disebut mahal sehingga perlu menawar). Isi harga hasil survei kelompok langsung di kolom tabel. Rating kualitas adalah rating pasar di Google Maps, bukan penilaian mutu bahan.</div>
+      </div>
+
+      <div class="card mt">
+        <h2>Tabel harga per pasar</h2>
+        <p class="sub">Sel hijau lebih murah dari acuan, sel oranye lebih mahal. Tanda ★ menandai yang termurah. Centang nama pasar untuk menyertakannya.</p>
+        <div class="tw"><table id="heat-table"></table></div>
+      </div>
+
+      <div class="card mt">
+        <h2>Rekomendasi pasar per bahan</h2>
+        <p class="sub">Skor gabungan 0–1. Atur seberapa penting harga, kualitas, dan jarak.</p>
+        <div class="grid g3" style="margin-top:14px">
+          <div class="slider"><label for="wh">Harga murah</label><output id="wh_o" class="num"></output><input type="range" id="wh" min="0" max="100" step="5" value="50"></div>
+          <div class="slider"><label for="wk">Kualitas (rating)</label><output id="wk_o" class="num"></output><input type="range" id="wk" min="0" max="100" step="5" value="25"></div>
+          <div class="slider"><label for="wj">Jarak dekat</label><output id="wj_o" class="num"></output><input type="range" id="wj" min="0" max="100" step="5" value="25"></div>
+        </div>
+        <div class="recs" id="recs" style="margin-top:6px"></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card">
+          <h2>Jarak, rating, dan biaya</h2>
+          <p class="sub">Ukuran gelembung mengikuti biaya keranjang belanja seminggu. Hijau tua = termurah.</p>
+          <div id="bubble" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2>Biaya keranjang per pasar</h2>
+          <p class="sub">Jika semua bahan dibeli di satu pasar, volume mingguan dari tab Rute belanja.</p>
+          <div id="basket" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTE BELANJA -->
+    <section class="panel" id="p-rute" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Perencana belanja</div>
+          <h1>Ke pasar mana, lewat rute apa?</h1>
+          <p class="lead">Masukkan kebutuhan mingguan dan biaya perjalanan. Dashboard mencari kombinasi pasar dan urutan kunjungan dengan total biaya terendah.</p>
+        </div>
+      </div>
+
+      <div class="grid g12">
+        <div class="card">
+          <h2>Kebutuhan seminggu</h2>
+          <p class="sub">Awal diisi dari pemakaian mingguan di laporan.</p>
+          <div id="qty"></div>
+          <h2 style="margin-top:22px">Pasar yang dipertimbangkan</h2>
+          <div class="row" id="pmarkets" style="margin-top:10px"></div>
+          <h2 style="margin-top:22px">Biaya perjalanan</h2>
+          <div class="ctlgrid" style="margin-top:12px">
+            <div class="slider"><label for="ong">Ongkos kendaraan</label><output id="ong_o" class="num"></output><input type="range" id="ong" min="0" max="6000" step="250" value="2000"></div>
+            <div class="slider"><label for="nil">Nilai waktu staf</label><output id="nil_o" class="num"></output><input type="range" id="nil" min="0" max="60000" step="2500" value="20000"></div>
+            <div class="slider"><label for="spd">Kecepatan rata-rata</label><output id="spd_o" class="num"></output><input type="range" id="spd" min="10" max="40" step="1" value="20"></div>
+            <div class="slider"><label for="jln">Faktor jalan</label><output id="jln_o" class="num"></output><input type="range" id="jln" min="1" max="2" step="0.05" value="1.35"></div>
+            <div class="slider"><label for="mxs">Maks pemberhentian</label><output id="mxs_o" class="num"></output><input type="range" id="mxs" min="1" max="4" step="1" value="3"></div>
+            <div class="slider"><label for="mnr">Rating minimal pasar</label><output id="mnr_o" class="num"></output><input type="range" id="mnr" min="3.5" max="4.5" step="0.1" value="3.5"></div>
+          </div>
+          <p class="sub">Jarak dihitung garis lurus dikali faktor jalan karena rute jalan sebenarnya tidak tersedia. Waktu belanja 20 menit per pasar.</p>
+        </div>
+
+        <div class="stack">
+          <div id="plan-out"></div>
+          <div class="grid g2" id="plan-kpi"></div>
+          <div class="card">
+            <h2>Urutan kunjungan</h2>
+            <div id="plan-route"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note green mt" id="plan-hint" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>Rute terbaik hanya satu pasar. Itu wajar bila faktor harga seragam, karena pasar termurah menang di semua bahan. Isi harga per bahan hasil survei di tab Harga per pasar supaya rute multi-pasar bisa muncul.</div>
+      </div>
+
+      <div class="stack mt">
+        <div class="card">
+          <h2>Peta rute</h2>
+          <p class="sub">Garis lurus antar titik, bukan jalan sebenarnya. Angka menunjukkan urutan kunjungan.</p>
+          <div id="route-map" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2>Semua kemungkinan rencana</h2>
+          <p class="sub">Scatter plot jarak terhadap total biaya. Tiap titik satu kombinasi pasar.</p>
+          <div id="pareto" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="stack mt">
+        <div class="card">
+          <h2>Belanja apa di mana</h2>
+          <div class="tw"><table id="plan-items"></table></div>
+        </div>
+        <div class="card">
+          <h2>Perbandingan strategi</h2>
+          <div class="tw"><table id="strategy"></table></div>
+          <h3 style="margin-top:18px">Hemat dibanding pasar terdekat</h3>
+          <div id="saving" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div id="plan-extra"></div>
+    </section>
+
+    <!-- PERAMALAN -->
+    <section class="panel" id="p-ramalan" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Peramalan biaya</div>
+          <h1>Berapa biaya bahan beberapa minggu ke depan?</h1>
+          <p class="lead">Perkiraan harga dari tren Sep–Nov dikalikan kebutuhan mingguan. Ganti skenario, volume, dan anggaran untuk melihat dampaknya.</p>
+        </div>
+        <div class="seg" id="fc-scen" role="group" aria-label="Skenario">
+          <button type="button" data-s="optimis" aria-pressed="false">Optimis</button>
+          <button type="button" data-s="dasar" aria-pressed="true">Dasar</button>
+          <button type="button" data-s="pesimis" aria-pressed="false">Pesimis</button>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>Datanya hanya 5 titik pengamatan (21 Sep sampai 26 Nov), jadi ini perkiraan kasar, bukan prediksi pasti. Metodenya: rata-rata tiga data terakhir ditambah separuh dari kemiringan tren (dihitung dengan median kemiringan antar-titik supaya satu lonjakan tidak mendominasi), dengan kisaran dari sebaran data. Tepung hanya punya satu titik sehingga kisarannya lebar.</div>
+      </div>
+
+      <div class="grid g4 mt" id="fc-kpi"></div>
+
+      <div class="grid g21 mt">
+        <div class="card">
+          <h2>Perkiraan total biaya mingguan</h2>
+          <p class="sub">Garis hijau adalah perkiraan dasar, area hijau muda kisaran wajar.</p>
+          <div id="fc-fan" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2>Atur asumsi</h2>
+          <div style="margin-top:14px">
+            <div class="slider"><label for="fch">Horizon perkiraan</label><output id="fch_o" class="num"></output><input type="range" id="fch" min="2" max="12" step="1" value="8"></div>
+            <div class="slider"><label for="fcv">Perubahan volume kebutuhan</label><output id="fcv_o" class="num"></output><input type="range" id="fcv" min="-20" max="40" step="5" value="0"></div>
+            <div class="qrow"><label for="fcb">Anggaran belanja per minggu</label><span class="inl"><input class="field" style="width:130px" type="number" min="0" step="500000" id="fcb" value="14500000"></span></div>
+            <label class="chk" style="margin-top:14px"><input type="checkbox" id="fcs" checked> <span style="font-size:13.5px">Pakai harga dari rute belanja terbaik</span></label>
+            <p class="sub" style="margin-top:6px">Bila dicentang, harga tiap bahan mengikuti pasar pilihan di tab Rute belanja.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card">
+          <h2>Komposisi biaya per minggu</h2>
+          <p class="sub">Garis merah putus-putus adalah anggaran.</p>
+          <div id="fc-stack" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2>Bahan mana yang paling berisiko?</h2>
+          <p class="sub">Perubahan biaya mingguan bila harga tiap bahan naik atau turun 10%.</p>
+          <div id="fc-tornado" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <h2 style="margin:26px 0 12px">Riwayat dan perkiraan harga per bahan</h2>
+      <div class="grid g3" id="fc-hist"></div>
+
+      <div class="card mt">
+        <h2>Rincian mingguan</h2>
+        <p class="sub">Rupiah. Kolom bahan mengikuti skenario yang dipilih.</p>
+        <div class="tw"><table id="fc-table"></table></div>
+      </div>
+    </section>
+
+    <!-- KELAYAKAN -->
+    <section class="panel" id="p-rencana" hidden>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Kelayakan dan rencana aksi</div>
+          <h1>AHP–TOPSIS paling layak, belum teruji di lapangan</h1>
+          <p class="lead">Tiga pendekatan dibandingkan pada lima kriteria kelayakan, lalu diterjemahkan ke rencana implementasi 12 minggu.</p>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h2>Nilai kelayakan berbobot</h2>
+          <p class="sub">Skala 1–5, bobot sesuai panduan PjBL.</p>
+          <div class="feas" id="feas"></div>
+          <p class="sub" style="margin-top:16px">SAW menghasilkan urutan yang sama dengan TOPSIS, jadi selisih nilai berasal dari bobot yang dapat diuji konsistensinya dan jejak keputusan, bukan dari peringkat.</p>
+        </div>
+        <div class="card">
+          <h2>Matriks evaluasi</h2>
+          <div class="tw"><table id="feas-table"></table></div>
+        </div>
+      </div>
+
+      <div class="grid g12 mt">
+        <div class="card">
+          <h2>Tahap implementasi</h2>
+          <p class="sub">Jadwal dan biaya merupakan usulan.</p>
+          <div class="tl" id="tl"></div>
+        </div>
+        <div class="card">
+          <h2>Indikator keberhasilan</h2>
+          <div class="tw"><table id="kpi-table"></table></div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h2>Pembagian akses pengguna</h2>
+        <div class="grid g3 mt">
+          <div class="cause"><h3>Administrator</h3><p>Kepala gudang mengelola kriteria dan bobot.</p></div>
+          <div class="cause"><h3>Pengguna</h3><p>Staf pengganti terdelegasi memasukkan stok dan membaca rekomendasi dengan panduan sistem.</p></div>
+          <div class="cause"><h3>Pemantau</h3><p>Pemilik atau manajer melihat riwayat keputusan.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var fmt=function(n,d){return Number(n).toFixed(d==null?3:d).replace('.',',')};
+  var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
+  var $=function(id){return document.getElementById(id)};
+
+  /* ---------- data ---------- */
+  var CRIT=[
+    ['C1','Urgensi stok','Seberapa dekat stok aktual ke batas habis (sisa hari pemakaian)'],
+    ['C2','Pemakaian mingguan','Volume atau nilai pemakaian bahan per minggu'],
+    ['C3','Dampak kekurangan','Akibat jika bahan habis terhadap penyajian menu dan penjualan'],
+    ['C4','Risiko keterlambatan','Keandalan waktu kirim pemasok utama'],
+    ['C5','Kesulitan memperoleh','Ketersediaan di pasar dan jumlah pemasok alternatif']
+  ];
+  var ALT=['Beras','Minyak goreng','Daging ayam','Tepung','Bumbu dapur'];
+  var X0=[[5,5,5,3,2],[4,4,4,2,2],[5,4,5,4,4],[3,3,3,2,2],[4,2,3,3,4]];
+  var STOCK=[[25,'kg',140],[36,'liter',85],[12,'ekor',210],[20,'kg',35],[4,'kg',18]];
+  var COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+  var UP={'0,1':3,'0,2':.5,'0,3':3,'0,4':4,'1,2':.25,'1,3':2,'1,4':2,'2,3':4,'2,4':5,'3,4':2};
+
+  /* ---------- AHP ---------- */
+  var A=[];for(var i=0;i<5;i++){A.push([]);for(var j=0;j<5;j++){A[i][j]=i===j?1:(i<j?UP[i+','+j]:1/UP[j+','+i])}}
+  var colS=[0,0,0,0,0];for(i=0;i<5;i++)for(j=0;j<5;j++)colS[j]+=A[i][j];
+  var W0=[];for(i=0;i<5;i++){var s=0;for(j=0;j<5;j++)s+=A[i][j]/colS[j];W0.push(s/5)}
+  var Aw=[],ratio=[];for(i=0;i<5;i++){var t=0;for(j=0;j<5;j++)t+=A[i][j]*W0[j];Aw.push(t);ratio.push(t/W0[i])}
+  var lmax=ratio.reduce(function(a,b){return a+b},0)/5,CI=(lmax-5)/4,CR=CI/1.12;
+
+  /* ---------- TOPSIS ---------- */
+  function topsis(X,w){
+    var m=X.length,n=w.length,den=[];
+    for(var j=0;j<n;j++){var s=0;for(var i=0;i<m;i++)s+=X[i][j]*X[i][j];den.push(Math.sqrt(s))}
+    var V=X.map(function(r){return r.map(function(x,j){return w[j]*x/den[j]})});
+    var ap=[],an=[];
+    for(j=0;j<n;j++){var c=V.map(function(r){return r[j]});ap.push(Math.max.apply(null,c));an.push(Math.min.apply(null,c))}
+    return V.map(function(r){var dp=0,dn=0;for(var j=0;j<n;j++){dp+=Math.pow(r[j]-ap[j],2);dn+=Math.pow(r[j]-an[j],2)}dp=Math.sqrt(dp);dn=Math.sqrt(dn);return dn/(dp+dn)})
+  }
+  function ranks(c){var o=c.map(function(v,i){return i}).sort(function(a,b){return c[b]-c[a]});var r=[];o.forEach(function(i,k){r[i]=k+1});return {order:o,rank:r}}
+  var C0=topsis(X0,W0),R0=ranks(C0);
+
+  /* ---------- nav ---------- */
+  var TABS=[
+    ['ringkasan','Ringkasan','<path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/>'],
+    ['bobot','Bobot AHP','<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>'],
+    ['simulasi','Simulasi','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'],
+    ['sensitivitas','Sensitivitas','<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>'],
+    ['lapangan','Kondisi lapangan','<path d="M3 9l9-5 9 5v11H3z"/><path d="M9 20v-6h6v6"/>'],
+    ['pasar','Pasar Medan','<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+    ['harga','Harga per pasar','<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>'],
+    ['rute','Rute belanja','<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'],
+    ['ramalan','Peramalan biaya','<path d="M3 17l5-5 4 3 6-8"/><path d="M15 7h4v4"/><path d="M3 21h18"/>'],
+    ['rencana','Kelayakan dan rencana','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>']
+  ];
+  $('nav').innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg>'+t[1]+'</a>'}).join('');
+  function route(){
+    var h=(location.hash||'#ringkasan').slice(1);if(!TABS.some(function(t){return t[0]===h}))h='ringkasan';
+    TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==h});
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a'),function(a){if(a.dataset.t===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  /* ---------- ranking renderer ---------- */
+  function statusText(rk){return rk===1?'Prioritas 1: beli lebih dulu':rk===2?'Prioritas 2':'Prioritas berikutnya'}
+  function renderRank(el,C,compare){
+    var r=ranks(C);
+    el.innerHTML=r.order.map(function(i,k){
+      var d='';
+      if(compare){var diff=R0.rank[i]-(k+1);d=diff>0?'<span class="delta up">▲ naik '+diff+'</span>':diff<0?'<span class="delta down">▼ turun '+(-diff)+'</span>':'<span class="delta">tetap</span>'}
+      return '<div class="rrow'+(k===0?' first':'')+'"><div class="badge">'+(k+1)+'</div><div><div class="rname"><b>'+ALT[i]+'</b><span>'+statusText(k+1)+'</span></div><div class="bar"><i style="width:'+(C[i]*100).toFixed(1)+'%"></i></div></div><div><div class="score num">'+fmt(C[i])+'</div>'+d+'</div></div>';
+    }).join('');
+  }
+  function renderWeights(el,w){
+    el.innerHTML=CRIT.map(function(c,j){return '<div class="wrow"><div class="t"><b>'+c[0]+' '+c[1]+'</b><span class="num">'+fmt(w[j]*100,1)+'%</span></div><div class="bar"><i style="width:'+(w[j]*100/0.45*0.9).toFixed(1)+'%"></i></div></div>'}).join('');
+  }
+
+  /* ---------- ringkasan ---------- */
+  renderRank($('rank-base'),C0,false);
+  renderWeights($('w-base'),W0);
+  $('k-cr').textContent=fmt(CR);
+  $('k-top').textContent=ALT[R0.order[0]];
+  $('k-topd').textContent='Nilai preferensi '+fmt(C0[R0.order[0]]);
+
+  /* ---------- bobot ---------- */
+  $('crit-table').innerHTML=CRIT.map(function(c,j){return '<tr><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+c[2]+'</td><td class="n"><b>'+fmt(W0[j])+'</b></td></tr>'}).join('');
+  $('pair').innerHTML='<thead><tr><th></th>'+CRIT.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
+    A.map(function(r,i){return '<tr><td><b>'+CRIT[i][0]+'</b> <span style="color:var(--muted)">'+CRIT[i][1]+'</span></td>'+r.map(function(v,j){return '<td class="mono'+(i===j?' hl':'')+'">'+fmt(v,2)+'</td>'}).join('')+'</tr>'}).join('')+
+    '<tr><td><b>Σ kolom</b></td>'+colS.map(function(v){return '<td class="mono"><b>'+fmt(v,2)+'</b></td>'}).join('')+'</tr></tbody>';
+  $('cons').innerHTML='<thead><tr><th>Kriteria</th><th class="n">w</th><th class="n">Aw</th><th class="n">Aw / w</th></tr></thead><tbody>'+
+    CRIT.map(function(c,i){return '<tr><td><b>'+c[0]+'</b></td><td class="n">'+fmt(W0[i],4)+'</td><td class="n">'+fmt(Aw[i],4)+'</td><td class="n">'+fmt(ratio[i],4)+'</td></tr>'}).join('')+
+    '<tr class="hl"><td colspan="3"><b>λmaks</b> (rata-rata Aw / w)</td><td class="n"><b>'+fmt(lmax,4)+'</b></td></tr>'+
+    '<tr><td colspan="3">CI = (λmaks − 5) / 4</td><td class="n">'+fmt(CI,4)+'</td></tr>'+
+    '<tr><td colspan="3">CR = CI / 1,12</td><td class="n"><b>'+fmt(CR,4)+'</b></td></tr></tbody>';
+
+  /* ---------- simulasi ---------- */
+  var raw=W0.map(function(w){return w*100});
+  var X=X0.map(function(r){return r.slice()});
+  var stock=STOCK.map(function(s){return s[0]});
+  function c1(days){return days<=1.5?5:days<=3?4:days<=4.5?3:days<=7?2:1}
+  function days(i){return stock[i]/(STOCK[i][2]/7)}
+  function curW(){var s=raw.reduce(function(a,b){return a+b},0);return raw.map(function(v){return v/s})}
+  function recalcC1(){for(var i=0;i<5;i++)X[i][0]=c1(days(i))}
+  recalcC1();
+
+  $('sliders').innerHTML=CRIT.map(function(c,j){return '<div class="slider"><label for="sl'+j+'">'+c[0]+' '+c[1]+'</label><output id="so'+j+'" class="num"></output><input type="range" id="sl'+j+'" min="1" max="60" step="0.5" value="'+raw[j].toFixed(1)+'"></div>'}).join('');
+  $('sim-rows').innerHTML=ALT.map(function(a,i){
+    return '<tr><td><b>'+a+'</b></td>'+
+      '<td class="n"><input class="field num" type="number" min="0" step="1" id="st'+i+'" value="'+stock[i]+'" aria-label="Stok '+a+'"> <span style="color:var(--muted);font-size:12px">'+STOCK[i][1]+'</span></td>'+
+      '<td class="n num">'+STOCK[i][2]+' '+STOCK[i][1]+'</td>'+
+      '<td class="n num" id="dy'+i+'"></td>'+
+      [0,1,2,3,4].map(function(j){return '<td class="c"><span class="step"><button type="button" data-i="'+i+'" data-j="'+j+'" data-d="-1" aria-label="Kurangi '+CRIT[j][0]+' '+a+'">−</button><span class="num" id="v'+i+'_'+j+'"></span><button type="button" data-i="'+i+'" data-j="'+j+'" data-d="1" aria-label="Tambah '+CRIT[j][0]+' '+a+'">+</button></span></td>'}).join('')+'</tr>';
+  }).join('');
+
+  var preset='base';
+  function setPreset(p){
+    preset=p;
+    Array.prototype.forEach.call(document.querySelectorAll('#presets .btn'),function(b){b.setAttribute('aria-pressed',b.dataset.preset===p?'true':'false')});
+  }
+  function sim(){
+    var w=curW();
+    for(var j=0;j<5;j++)$('so'+j).textContent=fmt(w[j]*100,1)+'%';
+    for(var i=0;i<5;i++){
+      $('dy'+i).textContent=fmt(days(i),1)+' hari';
+      for(j=0;j<5;j++)$('v'+i+'_'+j).textContent=X[i][j];
+    }
+    var C=topsis(X,w);
+    renderRank($('rank-sim'),C,true);
+    drawStockScatter(C);
+    var changed=X.some(function(r,i){return r.some(function(v,j){return v!==X0[i][j]})})||w.some(function(v,j){return Math.abs(v-W0[j])>0.002});
+    $('sim-state').textContent=changed?'Dimodifikasi':'Kondisi dasar';
+    $('sim-state').className='pill '+(changed?'warn':'neutral');
+  }
+  function applyPreset(p){
+    raw=W0.map(function(w){return w*100});
+    stock=STOCK.map(function(s){return s[0]});
+    X=X0.map(function(r){return r.slice()});
+    if(p==='u1')stock[0]=140;      /* beras: sisa 7 hari, skor C1 = 2 -> disesuaikan di bawah */
+    if(p==='u2')stock[2]=60;       /* ayam: sisa 2 hari */
+    recalcC1();
+    if(p==='u1')X[0][0]=1;         /* sesuai Tabel 9.1: C1 beras 5 -> 1 */
+    if(p==='u2')X[2][0]=2;         /* sesuai Tabel 9.1: C1 ayam 5 -> 2 */
+    for(var j=0;j<5;j++){$('sl'+j).value=raw[j].toFixed(1)}
+    for(var i=0;i<5;i++)$('st'+i).value=stock[i];
+    setPreset(p);sim();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#presets .btn'),function(b){b.addEventListener('click',function(){applyPreset(b.dataset.preset)})});
+  $('reset-w').addEventListener('click',function(){raw=W0.map(function(w){return w*100});for(var j=0;j<5;j++)$('sl'+j).value=raw[j].toFixed(1);sim()});
+  for(var j0=0;j0<5;j0++)(function(j){$('sl'+j).addEventListener('input',function(e){raw[j]=parseFloat(e.target.value);setPreset('custom');sim()})})(j0);
+  for(var i0=0;i0<5;i0++)(function(i){$('st'+i).addEventListener('input',function(e){var v=parseFloat(e.target.value);stock[i]=isNaN(v)||v<0?0:v;X[i][0]=c1(days(i));setPreset('custom');sim()})})(i0);
+  $('sim-rows').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-d]');if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j,d=+b.dataset.d;
+    X[i][j]=Math.min(5,Math.max(1,X[i][j]+d));setPreset('custom');sim();
+  });
+  sim();
+
+  /* ---------- sensitivitas ---------- */
+  var SC=[['S0','Dasar',-1,0]];
+  for(var k=0;k<5;k++){SC.push(['S'+(2*k+1),'C'+(k+1)+' −20%',k,-.2]);SC.push(['S'+(2*k+2),'C'+(k+1)+' +20%',k,.2])}
+  var SR=SC.map(function(s){
+    var w=W0.slice();if(s[2]>=0)w[s[2]]=w[s[2]]*(1+s[3]);
+    var sum=w.reduce(function(a,b){return a+b},0);w=w.map(function(v){return v/sum});
+    var C=topsis(X0,w),r=ranks(C).order;
+    return {id:s[0],lbl:s[1],w:w,C:C,gap:C[r[0]]-C[r[1]],order:r};
+  });
+  var sameAll=SR.every(function(s){return s.order.join()===SR[0].order.join()});
+  $('k-stab').textContent=SR.filter(function(s){return s.order.join()===SR[0].order.join()}).length+' / 11';
+  (function(){
+    var W=760,H=340,L=40,R=100,T=14,B=34,pw=W-L-R,ph=H-T-B;
+    var x=function(i){return L+pw*i/10},y=function(v){return T+ph*(1-v)};
+    var g='';
+    [0,.2,.4,.6,.8,1].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,1)+'</text>'});
+    SR.forEach(function(s,i){g+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+s.id+'</text>'});
+    for(var a=0;a<5;a++){
+      var pts=SR.map(function(s,i){return x(i)+','+y(s.C[a])}).join(' ');
+      g+='<polyline fill="none" stroke="'+COL[a]+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+pts+'"/>';
+      SR.forEach(function(s,i){g+='<circle cx="'+x(i)+'" cy="'+y(s.C[a])+'" r="'+(i===0?4.5:2.6)+'" fill="'+COL[a]+'"><title>'+ALT[a]+' · '+s.id+' '+s.lbl+': '+fmt(s.C[a])+'</title></circle>'});
+      g+='<text x="'+(W-R+10)+'" y="'+(y(SR[10].C[a])+4)+'" style="fill:'+COL[a]+';font-weight:700;font-size:12px">'+ALT[a]+'</text>';
+    }
+    $('sens-chart').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Nilai preferensi lima bahan pada 11 skenario sensitivitas">'+g+'</svg>';
+    $('sens-legend').innerHTML=ALT.map(function(a,i){return '<span><i style="background:'+COL[i]+'"></i>'+a+'</span>'}).join('');
+  })();
+  $('sens-table').innerHTML='<thead><tr><th>Skenario</th><th>Perubahan</th>'+ALT.map(function(a){return '<th class="n">'+a+'</th>'}).join('')+'<th class="n">Selisih 1–2</th></tr></thead><tbody>'+
+    SR.map(function(s){var hot=s.id==='S4';return '<tr'+(s.id==='S0'?' class="hl"':'')+'><td><b>'+s.id+'</b></td><td>'+s.lbl+'</td>'+s.C.map(function(v){return '<td class="n">'+fmt(v)+'</td>'}).join('')+'<td class="n">'+(hot?'<span class="pill warn">'+fmt(s.gap)+'</span>':fmt(s.gap))+'</td></tr>'}).join('')+'</tbody>';
+
+  /* ---------- lapangan ---------- */
+  var BAHAN=['Beras','Minyak goreng','Daging ayam','Tepung','Bumbu dapur'];
+  var PEM=['Lokal, 2 alternatif · telat sesekali','Agen, 3 alternatif · jarang telat','Pasar, 1 cadangan · sering telat 2–3×/bln','Distributor, 3 alternatif · jarang telat','Pasar induk, 1 alternatif · kadang telat saat hujan'];
+  $('stock-table').innerHTML='<thead><tr><th>Bahan</th><th class="n">Stok</th><th class="n">Pakai / minggu</th><th class="n">Sisa hari</th><th>Status</th><th>Pemasok</th></tr></thead><tbody>'+
+    BAHAN.map(function(b,i){var d=STOCK[i][0]/(STOCK[i][2]/7);var st=d<=1.5?['crit','Kritis']:d<=3?['warn','Menipis']:['ok','Aman'];
+      return '<tr><td><b>'+b+'</b></td><td class="n">'+STOCK[i][0]+' '+STOCK[i][1]+'</td><td class="n">'+STOCK[i][2]+' '+STOCK[i][1]+'</td><td class="n"><b>'+fmt(d,1)+'</b></td><td><span class="pill '+st[0]+'">'+st[1]+'</span></td><td style="color:var(--muted)">'+PEM[i]+'</td></tr>'}).join('')+'</tbody>';
+  var INC=[['18 Sep','Daging ayam','Stok salah hitung, kurang 15 ekor saat makan siang','3 jam',450000],['09 Okt','Lengkuas dan serai','Pemakaian akhir pekan tidak dicatat','2,5 jam',220000],['27 Okt','Beras dan minyak','Selisih fisik 7 kg beras dan 1 jerigen minyak','4 jam',310000],['14 Nov','Daging ayam dan tepung','Kepala gudang sakit, tidak ada pengganti','1 hari',520000]];
+  $('incident-table').innerHTML='<thead><tr><th>Tanggal</th><th>Kejadian</th><th class="n">Tertunda</th><th class="n">Dampak</th></tr></thead><tbody>'+
+    INC.map(function(r){return '<tr><td style="white-space:nowrap"><b>'+r[0]+'</b></td><td><b>'+r[1]+'</b><br><span style="color:var(--muted);font-size:12.5px">'+r[2]+'</span></td><td class="n">'+r[3]+'</td><td class="n">'+rp(r[4])+'</td></tr>'}).join('')+
+    '<tr class="hl"><td colspan="3"><b>Total dampak</b></td><td class="n"><b>'+rp(1500000)+'</b></td></tr></tbody>';
+  $('weak').innerHTML=[['Bottleneck','Memeriksa, mencatat, dan memutuskan pembelian dikerjakan satu orang. Pada 14 Nov, pengadaan tertunda karena kepala gudang sakit.'],['Human error','Stok dihitung manual dengan kalkulator dan coretan. Selisih catatan dan stok fisik 8–12%.'],['Single point of failure','Tidak ada SOP atau kebijakan delegasi. Saat kepala gudang absen, staf senior mengambil alih tanpa panduan.']].map(function(w,i){
+    return '<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px"><div class="badge" style="background:'+(i===2?'var(--crit-bg)':'var(--surface2)')+';color:'+(i===2?'var(--crit)':'var(--ink)')+'">'+(i+1)+'</div><div><b>'+w[0]+(i===2?' <span class="pill crit" style="margin-left:6px">Prioritas</span>':'')+'</b><p class="sub" style="margin:2px 0 0">'+w[1]+'</p></div></div>'}).join('');
+  $('fish').innerHTML=[['People','Satu orang memegang pemeriksaan, pencatatan, dan keputusan.','Kepala dapur atau staf senior mengambil alih tanpa panduan.'],['Method','Tidak ada prosedur tertulis untuk urutan prioritas.','Tidak ada SOP, keputusan berdasar intuisi.'],['Data source','Stok dan pemakaian bertumpu pada catatan satu orang.','Buku folio manual, cek fisik 1× per minggu.'],['Technology','Stok dan kebutuhan dihitung manual.','Hanya kalkulator saku dan kertas.'],['Policy','Tidak ada kebijakan delegasi atau cadangan.','Pembelian di atas Rp1.000.000 minta persetujuan lewat WhatsApp.']].map(function(c){
+    return '<div class="card cause" style="background:var(--bg)"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><span class="ver"><b>Verifikasi:</b> '+c[2]+'</span></div>'}).join('');
+
+  /* ---------- kelayakan ---------- */
+  var FE=[['Akurasi dan validitas keputusan',.25,[2,3,4]],['Kemudahan penggunaan dan adopsi',.2,[5,4,3]],['Efisiensi biaya pengembangan',.2,[5,4,3]],['Skalabilitas dan fleksibilitas',.15,[1,3,4]],['Dampak strategis dan keberlanjutan',.2,[1,3,4]]];
+  var METH=['Proses manual','SAW','AHP–TOPSIS'];
+  var tot=[0,1,2].map(function(m){return FE.reduce(function(a,f){return a+f[1]*f[2][m]},0)});
+  $('feas').innerHTML=tot.map(function(v,m){return '<div class="'+(m===2?'win':'')+'"><div class="rname"><b>'+METH[m]+(m===2?' <span class="pill ok" style="margin-left:6px">Tertinggi</span>':'')+'</b><span class="num" style="font-weight:800;color:var(--ink);font-size:18px">'+fmt(v,2)+'</span></div><div class="bar"><i style="width:'+(v/5*100)+'%"></i></div></div>'}).join('');
+  $('feas-table').innerHTML='<thead><tr><th>Kriteria</th><th class="n">Bobot</th>'+METH.map(function(m){return '<th class="n">'+m+'</th>'}).join('')+'</tr></thead><tbody>'+
+    FE.map(function(f){return '<tr><td>'+f[0]+'</td><td class="n">'+Math.round(f[1]*100)+'%</td>'+f[2].map(function(s){return '<td class="n">'+s+' <span style="color:var(--muted)">('+fmt(s*f[1],2)+')</span></td>'}).join('')+'</tr>'}).join('')+
+    '<tr class="hl"><td colspan="2"><b>Total</b></td>'+tot.map(function(v){return '<td class="n"><b>'+fmt(v,2)+'</b></td>'}).join('')+'</tr></tbody>';
+  var PH=[['Persiapan data','Minggu 1–2','Validasi alternatif, kriteria, skor; kumpulkan data stok dan pemakaian.'],['Pembobotan','Minggu 2–3','Kuesioner AHP oleh minimal 2 ahli, cek CR.'],['Pembuatan sistem','Minggu 3–5','Bangun dashboard dari Excel yang ada atau aplikasi web sederhana.'],['Uji terbatas','Minggu 6–9','Bandingkan rekomendasi sistem dengan keputusan aktual selama 4 minggu.'],['Evaluasi dan penerapan','Minggu 10–12','Evaluasi KPI, perbaiki, resmikan SOP dan delegasi.']];
+  $('tl').innerHTML=PH.map(function(p){return '<div><i></i><span><b>'+p[0]+'</b><span class="wk">'+p[1]+'</span><p>'+p[2]+'</p></span></div>'}).join('');
+  var KP=[['Stok habis per bulan','±2×','≤ 1×'],['Pembelian darurat per bulan','±3×','≤ 1–2×'],['Selisih catatan vs fisik','8–12%','≤ 5%'],['Bahan terbuang','±Rp450.000/bln','turun ≥ 30%'],['Waktu mendapat rekomendasi','belum diukur','≤ 10 menit']];
+  $('kpi-table').innerHTML='<thead><tr><th>Indikator</th><th class="n">Awal</th><th class="n">Target</th></tr></thead><tbody>'+KP.map(function(k){return '<tr><td>'+k[0]+'</td><td class="n">'+k[1]+'</td><td class="n"><span class="pill ok">'+k[2]+'</span></td></tr>'}).join('')+'</tbody>';
+
+
+  /* ---------- scatter: stok vs prioritas ---------- */
+  function drawStockScatter(C){
+    var W=760,H=340,L=52,R=30,T=16,B=48,pw=W-L-R,ph=H-T-B;
+    var xs=ALT.map(function(a,i){return days(i)});
+    var xmax=Math.max(6,Math.ceil(Math.max.apply(null,xs))+1);
+    var x=function(v){return L+pw*v/xmax},y=function(v){return T+ph*(1-v)};
+    var g='';
+    [0,.2,.4,.6,.8,1].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,1)+'</text>'});
+    for(var t=0;t<=xmax;t++){g+='<text x="'+x(t)+'" y="'+(H-26)+'" text-anchor="middle">'+t+'</text>'}
+    g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Sisa stok (hari)</text>';
+    g+='<text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Nilai preferensi (Ci)</text>';
+    ALT.forEach(function(a,i){
+      var cx=x(xs[i]),cy=y(C[i]);
+      var left=cx>W-R-110;
+      g+='<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COL[i]+'" stroke="var(--surface)" stroke-width="2"><title>'+a+': sisa '+fmt(xs[i],1)+' hari, Ci '+fmt(C[i])+'</title></circle>';
+      g+='<text x="'+(left?cx-13:cx+13)+'" y="'+(cy+4)+'" text-anchor="'+(left?'end':'start')+'" style="fill:var(--ink);font-weight:700;font-size:12px">'+a+'</text>';
+    });
+    $('sim-scatter').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sebaran sisa stok terhadap nilai preferensi lima bahan">'+g+'</svg>';
+  }
+  sim();
+
+  /* ---------- pasar: tren harga ---------- */
+  var DT=['21 Sep','29 Sep','28 Okt','12 Nov','26 Nov'],DAY=[0,8,37,52,66];
+  var SER=[
+    ['Beras',[16000,16000,15972,15895,15875],'var(--s1)'],
+    ['Minyak goreng',[20500,null,20361,20467,20194],'var(--s2)'],
+    ['Daging ayam',[35250,45000,34650,30417,34632],'var(--s3)'],
+    ['Bawang merah',[29000,29000,27150,27150,27075],'var(--s4)'],
+    ['Bawang putih',[31500,31500,31476,31810,31476],'var(--s5)'],
+    ['Cabai merah',[55000,62000,67619,67714,64900],'var(--s6)']
+  ];
+  function pts(v){return v.map(function(p,i){return p==null?null:[i,p]}).filter(Boolean)}
+  function spark(v,col){
+    var p=pts(v),mn=Math.min.apply(null,p.map(function(q){return q[1]})),mx=Math.max.apply(null,p.map(function(q){return q[1]}));
+    var W=140,H=38,pad=4,mean=(mx+mn)/2,rng=Math.max(mx-mn,mean*0.12);mn=mean-rng/2;
+    var xy=p.map(function(q){return [pad+(W-2*pad)*DAY[q[0]]/66,H-pad-(H-2*pad)*(q[1]-mn)/rng]});
+    var last=xy[xy.length-1];
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="'+xy.map(function(q){return q[0]+','+q[1]}).join(' ')+'"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3.2" fill="'+col+'"/></svg>';
+  }
+  function chg(v){var p=pts(v);return (p[p.length-1][1]-p[0][1])/p[0][1]*100}
+  function rngPct(v){var a=v.filter(function(q){return q!=null});return (Math.max.apply(null,a)-Math.min.apply(null,a))/Math.min.apply(null,a)*100}
+  function trendPill(v){
+    var c=chg(v),r=rngPct(v);
+    if(r>=25)return '<span class="pill warn">Fluktuatif</span>';
+    if(c>=3)return '<span class="pill crit">Naik '+fmt(c,1)+'%</span>';
+    if(c<=-3)return '<span class="pill ok">Turun '+fmt(-c,1)+'%</span>';
+    return '<span class="pill ok">Stabil</span>';
+  }
+  var cards=SER.map(function(s){
+    var last=s[1][s[1].length-1],a=s[1].filter(function(q){return q!=null});
+    var c=chg(s[1]);
+    return '<div class="card pc"><span class="nm">'+s[0]+'</span><span class="pr num">'+rp(last)+' <small>/ kg</small></span>'+spark(s[1],s[2])+'<span>'+trendPill(s[1])+'</span><span class="cap num">Kisaran '+rp(Math.min.apply(null,a))+' – '+rp(Math.max.apply(null,a))+'</span></div>';
+  });
+  cards.splice(3,0,'<div class="card pc"><span class="nm">Tepung terigu</span><span class="pr num">'+rp(13600)+' <small>/ kg</small></span><span class="cap" style="margin-top:4px">Harga PIHPS 11 Sep 2026. Belum ada data bulanan yang bisa dipakai untuk melihat tren.</span><span><span class="pill neutral">Tren belum tersedia</span></span></div>');
+  cards.push('<div class="card pc flat"><span class="nm">Bumbu dapur</span><span class="cap" style="font-size:13px;color:var(--ink)">Dipantau lewat bawang merah, bawang putih, dan cabai merah. Rempah seperti lengkuas dan serai tidak tercatat di SIMPANG.</span></div>');
+  $('pcards').innerHTML=cards.join('');
+
+  (function(){
+    var W=760,H=340,L=46,R=124,T=14,B=38,pw=W-L-R,ph=H-T-B,lo=80,hi=130;
+    var x=function(d){return L+pw*d/66},y=function(v){return T+ph*(1-(v-lo)/(hi-lo))};
+    var g='';
+    [80,90,100,110,120,130].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===100?'var(--muted)':'var(--line)')+'" stroke-width="1"'+(v===100?' stroke-dasharray="4 4"':'')+'/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+    DT.forEach(function(d,i){g+='<text x="'+x(DAY[i])+'" y="'+(H-12)+'" text-anchor="middle">'+d+'</text>'});
+    var ends=[];
+    SER.forEach(function(s){
+      var p=pts(s[1]),base=p[0][1];
+      var xy=p.map(function(q){return [x(DAY[q[0]]),y(q[1]/base*100),q[1]]});
+      g+='<polyline fill="none" stroke="'+s[2]+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+xy.map(function(q){return q[0]+','+q[1]}).join(' ')+'"/>';
+      xy.forEach(function(q,i){g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="'+s[2]+'"><title>'+s[0]+' · '+rp(q[2])+'</title></circle>'});
+      ends.push({n:s[0],c:s[2],y:xy[xy.length-1][1]});
+    });
+    ends.sort(function(a,b){return a.y-b.y});
+    for(var i=1;i<ends.length;i++){if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14}
+    ends.forEach(function(e){g+='<text x="'+(W-R+10)+'" y="'+(e.y+4)+'" style="fill:'+e.c+';font-weight:700;font-size:12px">'+e.n+'</text>'});
+    $('price-chart').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Indeks perubahan harga enam komoditas di Medan sejak 21 September 2026">'+g+'</svg>';
+    $('price-legend').innerHTML=SER.map(function(s){return '<span><i style="background:'+s[2]+'"></i>'+s[0]+'</span>'}).join('');
+  })();
+
+  $('price-table').innerHTML='<thead><tr><th>Komoditas</th>'+DT.map(function(d){return '<th class="n">'+d+'</th>'}).join('')+'<th class="n">Δ</th></tr></thead><tbody>'+
+    SER.map(function(s){var c=chg(s[1]);return '<tr><td><b>'+s[0]+'</b></td>'+s[1].map(function(v){return '<td class="n">'+(v==null?'–':v.toLocaleString('id-ID'))+'</td>'}).join('')+'<td class="n"><b style="color:'+(c>=3?'var(--crit)':c<=-3?'var(--green)':'var(--muted)')+'">'+(c>0?'+':'')+fmt(c,1)+'%</b></td></tr>'}).join('')+'</tbody>';
+
+  var INS=[
+    ['Beras',trendPill(SER[0][1]),'Bergerak di Rp15.875–16.000 per kg. Pasokan aman, selaras dengan skor C5 yang rendah (mudah diperoleh).'],
+    ['Minyak goreng',trendPill(SER[1][1]),'Rp20.194–20.500 per kg, hampir datar. Risiko harga kecil, jadi prioritas minyak ditentukan oleh stok.'],
+    ['Daging ayam',trendPill(SER[2][1]),'Rata-rata SIMPANG berayun dari Rp30.417 sampai Rp45.000 (selisih ±48%). Sebagian ayunan berasal dari sampel pasar yang berubah, sementara PIHPS mencatat sekitar Rp46.900 pada 11 Sep. Harga ayam sulit ditebak, jadi pembelian mendadak berisiko mahal.'],
+    ['Bumbu (cabai)',trendPill(SER[5][1]),'Cabai merah naik dari Rp55.000 ke Rp64.900 (+18%), sempat Rp67.714 pada 12 Nov lalu mulai turun. Bawang merah dan putih relatif tenang.'],
+    ['Tepung','<span class="pill neutral">Data terbatas</span>','Hanya ada satu titik (Rp13.600 per kg, PIHPS 11 Sep). Tren belum bisa dibaca.']
+  ];
+  $('insights').innerHTML=INS.map(function(r){return '<div class="ins"><div><b>'+r[0]+'</b><br>'+r[1]+'</div><p>'+r[2]+'</p></div>'}).join('');
+
+  /* ---------- pasar: lokasi ---------- */
+  var REF=[3.5879027,98.6613448];
+  var PASAR=[
+    ['Pasar Sei Sikambing',3.5909071,98.642695,'Medan Helvetia','Daging segar, sayur, buah, bahan pokok. Ulasan menyebut harga lebih murah dari pasar tradisional lain.',[-10,22,'end']],
+    ['Pasar Petisah',3.5915041,98.6675172,'Medan Petisah','Lantai dasar berupa pasar basah (sayur, ikan, daging).',[0,-13,'middle']],
+    ['Pasar Pagi Jl. Jangka',3.5932446,98.6514552,'Medan Petisah','Pasar pagi kecil, ulasan menyebut harga murah dan lengkap.',[-10,-9,'end']],
+    ['Pasar Sukaramai',3.5825177,98.7037921,'Medan Area','Sayur, buah, ikan, telur, daging. Ramai pada pagi sampai siang.',[-11,20,'end']],
+    ['Pasar Sunggal',3.5748985,98.6115083,'Medan Sunggal','Sayur, daging, telur. Ulasan menyarankan menawar.',[10,4,'start']],
+    ['Pusat Pasar',3.5898985,98.685845,'Medan Kota','Pasar besar. Ulasan menyebut harga terbaik untuk jumlah besar, perlu menawar.',[0,-13,'middle']],
+    ['Pasar Induk Lau Cih',3.5132594,98.6209334,'Medan Tuntungan','Grosir sayur, cabai, bawang, daging, bumbu. Buka 24 jam, murah untuk jumlah besar, tetapi jauh dari pusat kota.',[10,4,'start']]
+  ];
+  function hav(a,b,c,d){var R=6371,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(h))}
+  PASAR.forEach(function(p){p.dist=hav(REF[0],REF[1],p[1],p[2])});
+  var byDist=PASAR.slice().sort(function(a,b){return a.dist-b.dist});
+  $('market-table').innerHTML='<thead><tr><th>Pasar</th><th class="n">Jarak</th></tr></thead><tbody>'+byDist.map(function(p,i){return '<tr><td><b>'+p[0]+'</b>'+(i===0?' <span class="pill ok" style="margin-left:4px">Terdekat</span>':'')+'<br><span style="color:var(--muted);font-size:12.5px">'+p[3]+'. '+p[4]+'</span></td><td class="n" style="white-space:nowrap"><b>'+fmt(p.dist,1)+' km</b></td></tr>'}).join('')+'</tbody>';
+  (function(){
+    var W=760,H=400,L=56,R=30,T=18,B=48,pw=W-L-R,ph=H-T-B;
+    var x0=98.60,x1=98.71,y0=3.50,y1=3.60;
+    var x=function(v){return L+pw*(v-x0)/(x1-x0)},y=function(v){return T+ph*(1-(v-y0)/(y1-y0))};
+    var g='';
+    [3.50,3.52,3.54,3.56,3.58,3.60].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,2)+'</text>'});
+    [98.60,98.62,98.64,98.66,98.68,98.70].forEach(function(v){g+='<line y1="'+T+'" y2="'+(T+ph)+'" x1="'+x(v)+'" x2="'+x(v)+'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="'+x(v)+'" y="'+(H-26)+'" text-anchor="middle">'+fmt(v,2)+'</text>'});
+    g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Bujur timur</text>';
+    g+='<text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Lintang utara</text>';
+    PASAR.forEach(function(p,i){
+      var cx=x(p[2]),cy=y(p[1]);
+      g+='<line x1="'+x(REF[1])+'" y1="'+y(REF[0])+'" x2="'+cx+'" y2="'+cy+'" stroke="var(--sage)" stroke-width="1" stroke-dasharray="3 4"/>';
+    });
+    PASAR.forEach(function(p){
+      var cx=x(p[2]),cy=y(p[1]),o=p[5];
+      g+='<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="var(--green)" stroke="var(--surface)" stroke-width="2"><title>'+p[0]+' · '+fmt(p.dist,1)+' km</title></circle>';
+      g+='<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" text-anchor="'+o[2]+'" style="fill:var(--ink);font-weight:600;font-size:12px">'+p[0]+'</text>';
+    });
+    var rx=x(REF[1]),ry=y(REF[0]);
+    g+='<path d="M'+rx+' '+(ry-10)+' L'+(rx+9)+' '+ry+' L'+rx+' '+(ry+10)+' L'+(rx-9)+' '+ry+' Z" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Jl. Iskandar Muda (titik perkiraan)</title></path>';
+    g+='<text x="'+rx+'" y="'+(ry+27)+'" text-anchor="middle" style="fill:var(--s3);font-weight:800;font-size:12px">Ayam Goreng XYZ (perkiraan)</text>';
+    $('market-scatter').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sebaran tujuh pasar di Kota Medan terhadap Jl. Iskandar Muda">'+g+'</svg>';
+  })();
+
+  window.__D={ALT:ALT,R0:R0,C0:C0,SER:SER,DAY:DAY,PASAR:PASAR,REF:REF,hav:hav};
+  route();
+})();
+</script>
+<script>
+(function(){
+const D=window.__D;if(!D)return;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const jt=n=>fmt(n/1e6,2)+' jt';
+const hm=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' j '+String(m%60).padStart(2,'0')+' m'};
+const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+const NS='http://www.w3.org/2000/svg';
+const last=a=>a.filter(v=>v!=null).slice(-1)[0];
+
+function ticks(lo,hi,n){n=n||5;const span=(hi-lo)||1,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+  const step=(f<1.5?1:f<3?2:f<7?5:10)*p,a=Math.floor(lo/step+1e-9)*step,b=Math.ceil(hi/step-1e-9)*step,t=[];
+  for(let v=a;v<=b+step/2;v+=step)t.push(Math.round(v/step)*step);return t}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function svg(W,H,inner,label){return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+inner+'</svg>'}
+
+/* ================= DATA ================= */
+const S=D.SER,DAYS=D.DAY;
+const bumbuVals=[0,1,2,3,4].map(i=>.4*S[3][1][i]+.3*S[4][1][i]+.3*S[5][1][i]);
+const ptsOf=vals=>vals.map((v,i)=>v==null?null:[DAYS[i],v]).filter(Boolean);
+const ITEMS=[
+  {n:'Beras',u:'kg',q:140,kg:1,base:last(S[0][1]),pts:ptsOf(S[0][1])},
+  {n:'Minyak goreng',u:'liter',q:85,kg:1,base:last(S[1][1]),pts:ptsOf(S[1][1])},
+  {n:'Daging ayam',u:'ekor',q:210,kg:1.2,base:last(S[2][1]),pts:ptsOf(S[2][1])},
+  {n:'Tepung terigu',u:'kg',q:35,kg:1,base:13600,pts:[[-10,13600]]},
+  {n:'Bumbu dapur',u:'kg',q:18,kg:1,base:Math.round(last(bumbuVals)),pts:ptsOf(bumbuVals)}
+];
+const BASE0=ITEMS.map(i=>i.base);
+const RT=[4.1,4.2,4.5,4.0,4.2,4.3,4.4],CNT=[4460,8927,139,5160,1368,8887,1502],FAC=[97,100,97,100,103,96,94];
+const M=D.PASAR.map((p,i)=>({n:p[0],lat:p[1],lon:p[2],kec:p[3],note:p[4],rating:RT[i],cnt:CNT[i],f:FAC[i],on:true,ov:{}}));
+const REF={lat:D.REF[0],lon:D.REF[1]};
+const qKg=i=>ITEMS[i].q*ITEMS[i].kg;
+const getPrice=(mi,i)=>M[mi].ov[i]!=null?M[mi].ov[i]:Math.round(ITEMS[i].base*M[mi].f/100);
+const P={ongkos:2000,jalan:1.35,speed:20,nilai:20000,maxStops:3,minRating:3.5,stopMin:20};
+const G={wH:50,wK:25,wJ:25};
+const F={H:8,scen:'dasar',vol:0,save:true,budget:14500000};
+const dRoad=(a,b)=>D.hav(a.lat,a.lon,b.lat,b.lon)*P.jalan;
+
+/* ================= HARGA PER PASAR ================= */
+function initHarga(){
+  let h='<thead><tr><th>Pasar</th><th class="n">Faktor</th><th class="n">Rating</th><th class="n">Jarak</th>'+ITEMS.map(i=>'<th class="n">'+i.n+'</th>').join('')+'<th class="n">Keranjang / mgg</th></tr></thead><tbody>';
+  h+='<tr class="hl"><td><b>Acuan Kota Medan</b><br><span class="sub">harga rata-rata, bisa diedit</span></td><td></td><td></td><td></td>'+ITEMS.map((it,i)=>'<td class="n"><input class="field cell" type="number" min="0" id="b'+i+'" aria-label="Harga acuan '+it.n+'"></td>').join('')+'<td class="n" id="bk_base"></td></tr>';
+  M.forEach((m,mi)=>{
+    h+='<tr><td><label class="chk"><input type="checkbox" id="on'+mi+'" checked> <b>'+m.n+'</b></label><br><span class="sub">'+m.kec+'</span></td>'+
+    '<td class="n" style="white-space:nowrap"><input class="field sm" type="number" min="70" max="130" id="f'+mi+'" value="'+m.f+'" aria-label="Faktor harga '+m.n+'"> %</td>'+
+    '<td class="n"><input class="field sm" type="number" min="1" max="5" step="0.1" id="rt'+mi+'" value="'+m.rating+'" aria-label="Rating '+m.n+'"><div class="sub">'+m.cnt.toLocaleString('id-ID')+' ulasan</div></td>'+
+    '<td class="n num" id="dj'+mi+'"></td>'+ITEMS.map((_,i)=>'<td class="n hc" id="tc'+mi+'_'+i+'"><input class="field cell" type="number" min="0" id="p'+mi+'_'+i+'" aria-label="Harga '+ITEMS[i].n+' di '+m.n+'"></td>').join('')+'<td class="n num" id="bk'+mi+'"></td></tr>';
+  });
+  $('heat-table').innerHTML=h+'</tbody>';
+  $('heat-table').addEventListener('input',e=>{
+    const id=e.target.id,v=e.target.value===''?null:parseFloat(e.target.value);let m;
+    if((m=id.match(/^b(\d+)$/))){ITEMS[+m[1]].base=v==null?0:v}
+    else if((m=id.match(/^f(\d+)$/))){M[+m[1]].f=v==null?100:v;M[+m[1]].ov={}}
+    else if((m=id.match(/^rt(\d+)$/))){M[+m[1]].rating=v==null?0:v}
+    else if((m=id.match(/^p(\d+)_(\d+)$/))){if(v==null)delete M[+m[1]].ov[+m[2]];else M[+m[1]].ov[+m[2]]=v}
+    refresh();
+  });
+  $('heat-table').addEventListener('change',e=>{const m=e.target.id.match(/^on(\d+)$/);if(m){M[+m[1]].on=e.target.checked;refresh()}});
+  $('reset-prices').addEventListener('click',()=>{ITEMS.forEach((it,i)=>it.base=BASE0[i]);M.forEach((m,i)=>{m.f=FAC[i];m.rating=RT[i];m.ov={};m.on=true;$('on'+i).checked=true;$('f'+i).value=m.f;$('rt'+i).value=m.rating});refresh()});
+  [['wH','wh'],['wK','wk'],['wJ','wj']].forEach(([k,id])=>$(id).addEventListener('input',e=>{G[k]=+e.target.value;refresh()}));
+}
+function setIfIdle(el,v){if(document.activeElement!==el)el.value=v}
+function updateHarga(){
+  ITEMS.forEach((it,i)=>setIfIdle($('b'+i),it.base));
+  const basket=mi=>ITEMS.reduce((a,_,i)=>a+qKg(i)*getPrice(mi,i),0);
+  $('bk_base').textContent=rp(ITEMS.reduce((a,it,i)=>a+qKg(i)*it.base,0));
+  const mins=ITEMS.map((_,i)=>Math.min.apply(null,M.map((m,mi)=>m.on?getPrice(mi,i):Infinity)));
+  const bks=M.map((_,mi)=>basket(mi)),minB=Math.min.apply(null,M.map((m,mi)=>m.on?bks[mi]:Infinity));
+  M.forEach((m,mi)=>{
+    $('dj'+mi).textContent=fmt(dRoad(REF,m),1)+' km';
+    ITEMS.forEach((it,i)=>{
+      const td=$('tc'+mi+'_'+i),p=getPrice(mi,i);setIfIdle($('p'+mi+'_'+i),p);
+      const d=it.base?(p-it.base)/it.base:0,t=Math.min(1,Math.abs(d)/0.08)*38;
+      td.style.background=m.on?'color-mix(in srgb, '+(d<=0?'var(--green)':'var(--s3)')+' '+t.toFixed(0)+'%, var(--surface))':'var(--surface2)';
+      td.classList.toggle('cheap',m.on&&p===mins[i]);td.style.opacity=m.on?1:.5;
+    });
+    $('bk'+mi).innerHTML='<b>'+rp(bks[mi])+'</b>'+(m.on&&bks[mi]===minB?' <span class="pill ok">Termurah</span>':'');
+  });
+}
+function renderRecs(){
+  const on=M.map((m,i)=>i).filter(i=>M[i].on);
+  if(!on.length){$('recs').innerHTML='<div class="note">Aktifkan minimal satu pasar pada tabel di atas.</div>';return}
+  const dist=on.map(mi=>dRoad(REF,M[mi])),dmin=Math.min(...dist),dmax=Math.max(...dist);
+  const rts=on.map(mi=>M[mi].rating),rmin=Math.min(...rts),rmax=Math.max(...rts);
+  const wsum=(G.wH+G.wK+G.wJ)||1;
+  $('recs').innerHTML=ITEMS.map((it,i)=>{
+    const prs=on.map(mi=>getPrice(mi,i)),pmin=Math.min(...prs),pmax=Math.max(...prs);
+    const sc=on.map((mi,k)=>{
+      const sH=pmax===pmin?1:(pmax-prs[k])/(pmax-pmin),sK=rmax===rmin?1:(M[mi].rating-rmin)/(rmax-rmin),sJ=dmax===dmin?1:(dmax-dist[k])/(dmax-dmin);
+      return {mi,p:prs[k],d:dist[k],s:(G.wH*sH+G.wK*sK+G.wJ*sJ)/wsum};
+    }).sort((a,b)=>b.s-a.s);
+    const t=sc[0],save=it.base?(it.base-t.p)/it.base*100:0;
+    return '<div class="card rec"><span class="nm">'+it.n+'</span><b style="font-size:16px">'+M[t.mi].n+'</b>'+
+      '<span class="num" style="font-weight:800;font-size:20px">'+rp(t.p)+' <small style="font-size:12px;color:var(--muted);font-weight:600">/ kg</small></span>'+
+      '<span class="cap num">Rating '+fmt(M[t.mi].rating,1)+' · '+fmt(t.d,1)+' km · '+(save>=0?'hemat ':'lebih mahal ')+fmt(Math.abs(save),1)+'% dari acuan</span>'+
+      '<div class="mini">'+sc.slice(0,3).map((x,k)=>'<div><span>'+(k+1)+'. '+M[x.mi].n.replace('Pasar ','')+'</span><div class="bar"><i style="width:'+(x.s*100).toFixed(0)+'%"></i></div><b class="num">'+fmt(x.s,2)+'</b></div>').join('')+'</div></div>';
+  }).join('');
+}
+function renderBubble(){
+  const W=520,H=340,L=54,R=24,T=18,B=48,pw=W-L-R,ph=H-T-B;
+  const on=M.map((m,i)=>i);
+  const bks=on.map(mi=>ITEMS.reduce((a,_,i)=>a+qKg(i)*getPrice(mi,i),0)),bmin=Math.min(...bks),bmax=Math.max(...bks);
+  const ds=on.map(mi=>dRoad(REF,M[mi])),xmax=Math.ceil(Math.max(...ds)+1);
+  const x=v=>L+pw*v/xmax,y=v=>T+ph*(1-(v-3.8)/(4.8-3.8));
+  let g='';
+  [3.8,4.0,4.2,4.4,4.6,4.8].forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,1)+'</text>'});
+  ticks(0,xmax,Math.min(xmax,7)).filter(v=>v<=xmax).forEach(v=>{g+='<text x="'+x(v)+'" y="'+(H-26)+'" text-anchor="middle">'+v+'</text>'});
+  g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Jarak sekali jalan (km, perkiraan)</text><text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Rating pasar</text>';
+  on.forEach(mi=>{
+    const m=M[mi],r=bmax===bmin?14:9+13*(bks[mi]-bmin)/(bmax-bmin),cheap=m.on&&bks[mi]===Math.min(...on.filter(k=>M[k].on).map(k=>bks[k]));
+    const cx=x(ds[mi]),cy=y(Math.min(4.8,Math.max(3.8,m.rating)));
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" fill="'+(cheap?'var(--green)':'var(--sage)')+'" fill-opacity="'+(m.on?.85:.25)+'" stroke="var(--surface)" stroke-width="2"><title>'+esc(m.n)+' · rating '+fmt(m.rating,1)+' · '+fmt(ds[mi],1)+' km · keranjang '+rp(bks[mi])+'</title></circle>';
+    g+='<text x="'+cx+'" y="'+(cy-r-6)+'" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:12px">'+esc(m.n.replace('Pasar ',''))+'</text>';
+  });
+  $('bubble').innerHTML=svg(W,H,g,'Bubble chart jarak, rating, dan biaya keranjang tiap pasar');
+}
+function renderBasket(){
+  const W=520,rowH=40,T=10,L=132,R=70,H=T+M.length*rowH+34;
+  const tot=M.map((_,mi)=>ITEMS.reduce((a,_,i)=>a+qKg(i)*getPrice(mi,i),0));
+  const order=M.map((_,i)=>i).sort((a,b)=>tot[a]-tot[b]),mx=Math.max(...tot),pw=W-L-R;
+  let g='';
+  order.forEach((mi,k)=>{
+    const y=T+k*rowH;let x=L;
+    g+='<text x="'+(L-10)+'" y="'+(y+rowH/2+2)+'" text-anchor="end" style="fill:var(--ink);font-weight:600;font-size:12px;opacity:'+(M[mi].on?1:.5)+'">'+esc(M[mi].n)+'</text>';
+    ITEMS.forEach((_,i)=>{const w=pw*qKg(i)*getPrice(mi,i)/mx;g+='<rect x="'+x+'" y="'+(y+6)+'" width="'+w.toFixed(1)+'" height="'+(rowH-14)+'" fill="'+COL[i]+'" fill-opacity="'+(M[mi].on?1:.35)+'"><title>'+ITEMS[i].n+': '+rp(qKg(i)*getPrice(mi,i))+'</title></rect>';x+=w});
+    g+='<text x="'+(x+8)+'" y="'+(y+rowH/2+2)+'" style="fill:var(--ink);font-weight:800;font-size:12px">'+jt(tot[mi])+'</text>';
+  });
+  $('basket').innerHTML=svg(W,H,g,'Biaya keranjang belanja seminggu di tiap pasar')+'<div class="legend">'+ITEMS.map((it,i)=>'<span><i style="background:'+COL[i]+'"></i>'+it.n+'</span>').join('')+'</div>';
+}
+
+/* ================= RUTE BELANJA ================= */
+function perms(a,cb,k=0){if(k===a.length){cb(a);return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];perms(a,cb,k+1);[a[k],a[i]]=[a[i],a[k]]}}
+function computePlans(){
+  const elig=[];M.forEach((m,i)=>{if(m.on&&m.rating>=P.minRating-1e-9)elig.push(i)});
+  const out=[];
+  for(let mask=1;mask<(1<<elig.length);mask++){
+    const sub=[];for(let k=0;k<elig.length;k++)if(mask&(1<<k))sub.push(elig[k]);
+    if(sub.length>P.maxStops)continue;
+    const assign=ITEMS.map((_,i)=>{let b=sub[0];sub.forEach(mi=>{const pa=getPrice(mi,i),pb=getPrice(b,i);if(pa<pb||(pa===pb&&M[mi].rating>M[b].rating))b=mi});return b});
+    if(new Set(assign).size<sub.length)continue;
+    let best=null;
+    perms(sub.slice(),perm=>{let d=0,prev=REF;perm.forEach(mi=>{d+=dRoad(prev,M[mi]);prev=M[mi]});d+=dRoad(prev,REF);if(!best||d<best.d)best={d,perm:perm.slice()}});
+    const bahan=ITEMS.reduce((a,_,i)=>a+qKg(i)*getPrice(assign[i],i),0);
+    const ong=best.d*P.ongkos,hrs=best.d/P.speed+sub.length*P.stopMin/60,wkt=hrs*P.nilai;
+    out.push({sub,assign,perm:best.perm,dist:best.d,bahan,ong,hrs,wkt,total:bahan+ong+wkt});
+  }
+  return out;
+}
+let PLAN=null;
+function renderPlan(){
+  const plans=computePlans();
+  if(!plans.length){PLAN=null;$('plan-out').innerHTML='<div class="note"><div>Tidak ada pasar yang memenuhi syarat. Aktifkan pasar di tab Harga per pasar atau turunkan rating minimal.</div></div>';$('plan-extra').innerHTML='';return}
+  const best=plans.reduce((a,b)=>b.total<a.total?b:a);
+  const elig=M.map((m,i)=>i).filter(i=>M[i].on&&M[i].rating>=P.minRating-1e-9);
+  const near=elig.reduce((a,b)=>dRoad(REF,M[b])<dRoad(REF,M[a])?b:a);
+  const A=plans.find(p=>p.sub.length===1&&p.sub[0]===near);
+  const B=plans.filter(p=>p.sub.length===1).reduce((a,b)=>b.total<a.total?b:a);
+  PLAN={best,A,B,plans};$('plan-out').innerHTML='';
+  const refCost=ITEMS.reduce((a,it,i)=>a+qKg(i)*it.base,0);
+  const hemat=A.total-best.total;
+  $('plan-kpi').innerHTML=
+    '<div class="card kpi hero"><span class="l">Total biaya (seminggu)</span><span class="v num">'+jt(best.total)+'</span><span class="d num">bahan '+jt(best.bahan)+' + jalan dan waktu '+rp(best.ong+best.wkt)+'</span></div>'+
+    '<div class="card kpi"><span class="l">Hemat vs pasar terdekat</span><span class="v num">'+rp(hemat)+'</span><span class="d num">'+fmt(A.total?hemat/A.total*100:0,1)+'% dari '+M[near].n+'</span></div>'+
+    '<div class="card kpi"><span class="l">Jarak tempuh pergi-pulang</span><span class="v num">'+fmt(best.dist,1)+' km</span><span class="d">'+best.perm.length+' pemberhentian, perkiraan jalan</span></div>'+
+    '<div class="card kpi"><span class="l">Estimasi waktu</span><span class="v num">'+hm(best.hrs)+'</span><span class="d">termasuk belanja '+P.stopMin+' menit per pasar</span></div>';
+  // route list
+  let li='<div class="stoplist"><div class="stop"><i class="dot s">M</i><div><b>Berangkat dari Jl. Iskandar Muda</b><div class="sub">Titik awal dan akhir (perkiraan)</div></div></div>';
+  let prev=REF;
+  best.perm.forEach((mi,k)=>{
+    const seg=dRoad(prev,M[mi]);prev=M[mi];
+    const buy=ITEMS.map((it,i)=>best.assign[i]===mi?it:null).filter(Boolean);
+    li+='<div class="stop"><i class="dot">'+(k+1)+'</i><div style="min-width:0"><b>'+esc(M[mi].n)+'</b> <span class="pill neutral num">+'+fmt(seg,1)+' km</span><div class="sub">'+M[mi].kec+' · rating '+fmt(M[mi].rating,1)+'</div>'+
+      '<div class="buy">'+buy.map(it=>{const i=ITEMS.indexOf(it);return '<span class="num">'+it.n+' '+it.q+' '+it.u+' × '+rp(getPrice(mi,i))+' = <b>'+rp(qKg(i)*getPrice(mi,i))+'</b></span>'}).join('')+'</div></div></div>';
+  });
+  li+='<div class="stop"><i class="dot s">M</i><div><b>Kembali ke restoran</b> <span class="pill neutral num">+'+fmt(dRoad(prev,REF),1)+' km</span></div></div></div>';
+  $('plan-route').innerHTML=li;
+  // per item table
+  $('plan-items').innerHTML='<thead><tr><th>Bahan</th><th class="c">TOPSIS</th><th class="n">Volume</th><th>Beli di</th><th class="n">Harga</th><th class="n">Acuan kota</th><th class="n">Hemat</th></tr></thead><tbody>'+
+    ITEMS.map((it,i)=>{const mi=best.assign[i],p=getPrice(mi,i),h=(it.base-p)*qKg(i);return '<tr><td><b>'+it.n+'</b></td><td class="c"><span class="pill '+(D.R0.rank[i]===1?'ok':'neutral')+'">#'+D.R0.rank[i]+'</span></td><td class="n">'+it.q+' '+it.u+'</td><td>'+esc(M[mi].n)+'</td><td class="n">'+rp(p)+'</td><td class="n">'+rp(it.base)+'</td><td class="n"><b style="color:'+(h>=0?'var(--green)':'var(--crit)')+'">'+(h>=0?'':'-')+rp(Math.abs(h))+'</b></td></tr>'}).join('')+'</tbody>';
+  drawMap(best);drawPareto(plans,best,A);
+  // strategies
+  const strat=[['Pasar terdekat',A],['Satu pasar termurah',B],['Rute optimal',best]];
+  $('strategy').innerHTML='<thead><tr><th>Strategi</th><th class="n">Bahan</th><th class="n">Jalan + waktu</th><th class="n">Total</th><th class="n">Jarak</th></tr></thead><tbody>'+
+    strat.map(([n,p])=>'<tr'+(p===best?' class="hl"':'')+'><td><b>'+n+'</b><br><span class="sub">'+p.perm.map(mi=>M[mi].n.replace('Pasar ','')).join(' → ')+'</span></td><td class="n">'+rp(p.bahan)+'</td><td class="n">'+rp(p.ong+p.wkt)+'</td><td class="n"><b>'+rp(p.total)+'</b></td><td class="n">'+fmt(p.dist,1)+' km</td></tr>').join('')+'</tbody>';
+  drawSaving(strat,A);
+  const single=best.sub.length===1;
+  $('plan-hint').style.display=single?'flex':'none';
+}
+function drawMap(best){
+  const W=760,H=420,L=56,R=30,T=18,B=46,pw=W-L-R,ph=H-T-B;
+  const x0=98.60,x1=98.71,y0=3.50,y1=3.60;
+  const x=v=>L+pw*(v-x0)/(x1-x0),y=v=>T+ph*(1-(v-y0)/(y1-y0));
+  let g='<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--s3)"/></marker></defs>';
+  [3.50,3.52,3.54,3.56,3.58,3.60].forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,2)+'</text>'});
+  [98.60,98.62,98.64,98.66,98.68,98.70].forEach(v=>{g+='<line y1="'+T+'" y2="'+(T+ph)+'" x1="'+x(v)+'" x2="'+x(v)+'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="'+x(v)+'" y="'+(H-24)+'" text-anchor="middle">'+fmt(v,2)+'</text>'});
+  g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Bujur timur</text><text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Lintang utara</text>';
+  const seq=[REF].concat(best.perm.map(mi=>M[mi])).concat([REF]);
+  for(let k=0;k<seq.length-1;k++){
+    const a=seq[k],b=seq[k+1],ax=x(a.lon),ay=y(a.lat),bx=x(b.lon),by=y(b.lat);
+    const dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+    const off=k===seq.length-2?5:0,nx=-uy*off,ny=ux*off;
+    g+='<line x1="'+(ax+ux*10+nx)+'" y1="'+(ay+uy*10+ny)+'" x2="'+(bx-ux*11+nx)+'" y2="'+(by-uy*11+ny)+'" stroke="var(--s3)" stroke-width="2.4" marker-end="url(#arr)"/>';
+  }
+  M.forEach((m,mi)=>{
+    const cx=x(m.lon),cy=y(m.lat),k=best.perm.indexOf(mi),elig=m.on&&m.rating>=P.minRating-1e-9;
+    const o=D.PASAR[mi][5];
+    if(k>=0){g+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="var(--green)" stroke="var(--surface)" stroke-width="2"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" style="fill:var(--on-green);font-weight:800;font-size:12px">'+(k+1)+'</text>'}
+    else{g+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="'+(elig?'var(--sage)':'none')+'" stroke="var(--sage)" stroke-width="2" fill-opacity=".7" opacity="'+(elig?1:.5)+'"/>'}
+    g+='<text x="'+(cx+o[0]*(k>=0?1.2:1))+'" y="'+(cy+o[1])+'" text-anchor="'+o[2]+'" style="fill:'+(k>=0?'var(--ink)':'var(--muted)')+';font-weight:'+(k>=0?700:500)+';font-size:12px">'+esc(m.n)+'</text>';
+  });
+  const rx=x(REF.lon),ry=y(REF.lat);
+  g+='<path d="M'+rx+' '+(ry-10)+' L'+(rx+9)+' '+ry+' L'+rx+' '+(ry+10)+' L'+(rx-9)+' '+ry+' Z" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/>';
+  g+='<text x="'+rx+'" y="'+(ry+28)+'" text-anchor="middle" style="fill:var(--s3);font-weight:800;font-size:12px">Restoran (perkiraan)</text>';
+  $('route-map').innerHTML=svg(W,H,g,'Peta rute belanja terbaik di Kota Medan');
+}
+function drawPareto(plans,best,A){
+  const W=760,H=340,L=64,R=30,T=18,B=46,pw=W-L-R,ph=H-T-B;
+  const xs=plans.map(p=>p.dist),ys=plans.map(p=>p.total);
+  const xt=ticks(0,Math.max(...xs)*1.05,6),ymin=Math.min(...ys),ymax=Math.max(...ys),pad=(ymax-ymin)*.12||ymax*.01;
+  const yt=ticks(ymin-pad,ymax+pad,5),x0=xt[0],x1=xt[xt.length-1],y0=yt[0],y1=yt[yt.length-1];
+  const x=v=>L+pw*(v-x0)/(x1-x0),y=v=>T+ph*(1-(v-y0)/(y1-y0));
+  let g='';
+  yt.forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+jt(v)+'</text>'});
+  xt.forEach(v=>{g+='<text x="'+x(v)+'" y="'+(H-26)+'" text-anchor="middle">'+v+'</text>'});
+  g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Jarak tempuh pergi-pulang (km)</text><text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Total biaya</text>';
+  plans.forEach(p=>{g+='<circle cx="'+x(p.dist)+'" cy="'+y(p.total)+'" r="'+(3+p.sub.length*1.5)+'" fill="var(--sage)" fill-opacity=".75"><title>'+esc(p.perm.map(mi=>M[mi].n).join(' → '))+' · '+rp(p.total)+' · '+fmt(p.dist,1)+' km</title></circle>'});
+  const bx=x(best.dist),by=y(best.total),ax=x(A.dist),ay=y(A.total);
+  g+='<circle cx="'+ax+'" cy="'+ay+'" r="9" fill="none" stroke="var(--s2)" stroke-width="3"/><text x="'+ax+'" y="'+(ay-14)+'" text-anchor="'+(ax>W-170?'end':'start')+'" style="fill:var(--s2);font-weight:800;font-size:12px">Pasar terdekat</text>';
+  g+='<circle cx="'+bx+'" cy="'+by+'" r="9" fill="var(--green)" stroke="var(--surface)" stroke-width="2"/><text x="'+bx+'" y="'+(by+24)+'" text-anchor="'+(bx>W-150?'end':'start')+'" style="fill:var(--green-d);font-weight:800;font-size:12px">Rute terbaik</text>';
+  $('pareto').innerHTML=svg(W,H,g,'Scatter plot semua rencana belanja: jarak terhadap total biaya');
+}
+function drawSaving(strat,A){
+  const W=760,rowH=46,T=8,L=150,R=110,H=T+strat.length*rowH+8;
+  const vals=strat.map(([n,p])=>A.total-p.total),mx=Math.max(...vals,1),pw=W-L-R;
+  let g='';
+  strat.forEach(([n,p],k)=>{const y=T+k*rowH,w=pw*vals[k]/mx;
+    g+='<text x="'+(L-10)+'" y="'+(y+rowH/2+3)+'" text-anchor="end" style="fill:var(--ink);font-weight:600;font-size:12.5px">'+n+'</text><rect x="'+L+'" y="'+(y+8)+'" width="'+Math.max(2,w).toFixed(1)+'" height="'+(rowH-18)+'" rx="5" fill="'+(p.total===Math.min(...strat.map(s=>s[1].total))?'var(--green)':'var(--sage)')+'"/><text x="'+(L+Math.max(2,w)+8)+'" y="'+(y+rowH/2+3)+'" style="fill:var(--ink);font-weight:800;font-size:12.5px">'+rp(vals[k])+'</text>'});
+  $('saving').innerHTML=svg(W,H,g,'Penghematan tiap strategi dibanding belanja di pasar terdekat');
+}
+function initRute(){
+  $('qty').innerHTML=ITEMS.map((it,i)=>'<div class="qrow"><label for="q'+i+'"><b>'+it.n+'</b> <span class="pill '+(D.R0.rank[i]===1?'ok':'neutral')+'">TOPSIS #'+D.R0.rank[i]+'</span></label><span class="inl"><input class="field" type="number" min="0" id="q'+i+'" value="'+it.q+'"> <span class="sub">'+it.u+' / minggu</span></span></div>').join('')+
+    '<div class="qrow"><label for="kgper">Berat rata-rata ayam <span class="sub">(asumsi)</span></label><span class="inl"><input class="field" type="number" min="0.5" step="0.1" id="kgper" value="1.2"> <span class="sub">kg / ekor</span></span></div>';
+  $('pmarkets').innerHTML=M.map((m,i)=>'<button type="button" class="chipb" id="pm'+i+'" aria-pressed="true">'+m.n.replace('Pasar ','')+'</button>').join('');
+  const ctl=[['ongkos','ong','Rp / km'],['jalan','jln','x garis lurus'],['speed','spd','km / jam'],['nilai','nil','Rp / jam'],['maxStops','mxs','pemberhentian'],['minRating','mnr','rating minimal']];
+  ctl.forEach(([k,id])=>$(id).addEventListener('input',e=>{P[k]=parseFloat(e.target.value);refresh()}));
+  ITEMS.forEach((it,i)=>$('q'+i).addEventListener('input',e=>{it.q=Math.max(0,parseFloat(e.target.value)||0);refresh()}));
+  $('kgper').addEventListener('input',e=>{ITEMS[2].kg=Math.max(.1,parseFloat(e.target.value)||1.2);refresh()});
+  M.forEach((m,i)=>$('pm'+i).addEventListener('click',()=>{m.on=!m.on;$('on'+i).checked=m.on;refresh()}));
+}
+function updateRuteCtl(){
+  [['ong','ongkos',0],['jln','jalan',2],['spd','speed',0],['nil','nilai',0],['mxs','maxStops',0],['mnr','minRating',1]].forEach(([id,k,d])=>{
+    const el=$(id);setIfIdle(el,P[k]);const o=$(id+'_o');if(o)o.textContent=(k==='nilai'||k==='ongkos'?rp(P[k]):k==='jalan'?'×'+fmt(P[k],2):k==='minRating'?'≥ '+fmt(P[k],1):k==='speed'?P[k]+' km/jam':P[k]+' pasar');});
+  M.forEach((m,i)=>{const b=$('pm'+i);b.setAttribute('aria-pressed',m.on?'true':'false')});
+}
+
+/* ================= PERAMALAN ================= */
+function ols(pts){const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;
+  let sxx=0,sxy=0;pts.forEach(p=>{sxx+=(p[0]-mx)*(p[0]-mx);sxy+=(p[0]-mx)*(p[1]-my)});
+  const sl=sxx?sxy/sxx:0,ic=my-sl*mx;let ss=0;pts.forEach(p=>{const e=p[1]-(ic+sl*p[0]);ss+=e*e});
+  return {sl,sd:Math.sqrt(ss/Math.max(1,n-2))}}
+function tsen(pts){const sl=[];for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)if(pts[j][0]!==pts[i][0])sl.push((pts[j][1]-pts[i][1])/(pts[j][0]-pts[i][0]));
+  sl.sort((a,b)=>a-b);const med=a=>{const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):0};
+  const sv=med(sl),ic=med(pts.map(p=>p[1]-sv*p[0]));let ss=0;pts.forEach(p=>{const e=p[1]-(ic+sv*p[0]);ss+=e*e});
+  return {sl:sv,sd:Math.sqrt(ss/Math.max(1,pts.length-2))}}
+function fc(pts,d){
+  const lv=pts.slice(-3),level=lv.reduce((a,p)=>a+p[1],0)/lv.length,md=lv.reduce((a,p)=>a+p[0],0)/lv.length,lastDay=pts[pts.length-1][0];
+  let slope=0,sd=.05*level;
+  if(pts.length>=3){const f=tsen(pts);slope=f.sl*.5;sd=Math.max(f.sd,.03*level)}
+  let m=level+slope*(d-md);m=Math.min(1.3*level,Math.max(.7*level,m));
+  const band=1.28*sd*Math.sqrt(1+Math.max(0,d-lastDay)/30);
+  return {m,lo:Math.max(0,m-band),hi:m+band};
+}
+const TODAY=74,WK0=77; // hari ke-n sejak 21 Sep: 4 Des = 74, Senin 7 Des = 77
+function wkDay(w){return WK0+7*(w-1)+3}
+function wkLabel(w){const d=new Date(2026,11,7+7*(w-1));return d.getDate()+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()]}
+let FC=null;
+function ratios(){return ITEMS.map((it,i)=>{if(!F.save||!PLAN)return 1;const p=getPrice(PLAN.best.assign[i],i);return it.base?p/it.base:1})}
+function computeForecast(){
+  const rt=ratios(),vol=1+F.vol/100,H=F.H,weeks=[];
+  for(let w=1;w<=H;w++){
+    const d=wkDay(w),row={w,items:[],lo:0,m:0,hi:0};
+    ITEMS.forEach((it,i)=>{const f=fc(it.pts,d),k=qKg(i)*vol*rt[i];row.items.push({m:f.m*k,lo:f.lo*k,hi:f.hi*k,pm:f.m,plo:f.lo,phi:f.hi});row.m+=f.m*k;row.lo+=f.lo*k;row.hi+=f.hi*k});
+    weeks.push(row);
+  }
+  const now=ITEMS.reduce((a,it,i)=>a+qKg(i)*vol*rt[i]*it.base,0);
+  FC={weeks,now,vol,rt};
+}
+const pick=(r)=>F.scen==='pesimis'?r.hi:F.scen==='optimis'?r.lo:r.m;
+function renderForecast(){
+  computeForecast();const {weeks,now}=FC,H=F.H;
+  const sel=weeks.map(pick);
+  const w4=weeks.slice(0,Math.min(4,H)),sum4=w4.reduce((a,r)=>a+pick(r),0),lo4=w4.reduce((a,r)=>a+r.lo,0),hi4=w4.reduce((a,r)=>a+r.hi,0);
+  const over=weeks.filter(r=>pick(r)>F.budget).length;
+  const top=ITEMS.map((it,i)=>({n:it.n,v:weeks[0].items[i].m})).sort((a,b)=>b.v-a.v)[0];
+  $('fc-kpi').innerHTML=
+   '<div class="card kpi hero"><span class="l">Minggu depan ('+wkLabel(1)+')</span><span class="v num">'+jt(pick(weeks[0]))+'</span><span class="d num">kisaran '+jt(weeks[0].lo)+' – '+jt(weeks[0].hi)+'</span></div>'+
+   '<div class="card kpi"><span class="l">Anggaran 4 minggu</span><span class="v num">'+jt(sum4)+'</span><span class="d num">kisaran '+jt(lo4)+' – '+jt(hi4)+'</span></div>'+
+   '<div class="card kpi"><span class="l">Dibanding harga terbaru</span><span class="v num" style="color:'+(sel[0]>now?'var(--crit)':'var(--green)')+'">'+(sel[0]>=now?'+':'-')+fmt(Math.abs(sel[0]-now)/now*100,1)+'%</span><span class="d num">biaya mingguan sekarang '+jt(now)+'</span></div>'+
+   '<div class="card kpi"><span class="l">Terhadap anggaran '+jt(F.budget)+'</span><span class="v">'+(over?'<span class="pill crit">'+over+' dari '+H+' minggu melebihi</span>':'<span class="pill ok">Semua minggu aman</span>')+'</span><span class="d">Pendorong utama biaya: '+top.n+'</span></div>';
+  drawFan(weeks);drawStack(weeks);drawTornado();drawHist();
+  $('fc-table').innerHTML='<thead><tr><th>Minggu</th><th class="n">Optimis</th><th class="n">Dasar</th><th class="n">Pesimis</th>'+ITEMS.map(i=>'<th class="n">'+i.n+'</th>').join('')+'<th>Status</th></tr></thead><tbody>'+
+    weeks.map(r=>{const v=pick(r);return '<tr><td><b>M'+r.w+'</b> <span class="sub">'+wkLabel(r.w)+'</span></td><td class="n">'+rp(r.lo)+'</td><td class="n"><b>'+rp(r.m)+'</b></td><td class="n">'+rp(r.hi)+'</td>'+r.items.map(x=>'<td class="n">'+rp(F.scen==='pesimis'?x.hi:F.scen==='optimis'?x.lo:x.m)+'</td>').join('')+'<td>'+(v>F.budget?'<span class="pill crit">Lewat '+rp(v-F.budget)+'</span>':'<span class="pill ok">Aman</span>')+'</td></tr>'}).join('')+'</tbody>';
+}
+function drawFan(weeks){
+  const W=760,H=340,L=64,R=30,T=18,B=46,pw=W-L-R,ph=H-T-B,Hn=weeks.length;
+  const all=weeks.flatMap(r=>[r.lo,r.hi]).concat([FC.now,F.budget]),yt=ticks(Math.min(...all)*.97,Math.max(...all)*1.03,5),y0=yt[0],y1=yt[yt.length-1];
+  const x=w=>L+pw*(Hn===1?.5:(w-1)/(Hn-1)),y=v=>T+ph*(1-(v-y0)/(y1-y0));
+  let g='';
+  yt.forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+jt(v)+'</text>'});
+  weeks.forEach(r=>{if(Hn<=8||r.w%2===1)g+='<text x="'+x(r.w)+'" y="'+(H-26)+'" text-anchor="middle">'+wkLabel(r.w)+'</text>'});
+  g+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Awal minggu</text>';
+  const up=weeks.map(r=>x(r.w)+','+y(r.hi)),dn=weeks.slice().reverse().map(r=>x(r.w)+','+y(r.lo));
+  g+='<polygon points="'+up.concat(dn).join(' ')+'" fill="var(--sage)" fill-opacity=".35"/>';
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(F.budget)+'" y2="'+y(F.budget)+'" stroke="var(--crit)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="'+(W-R)+'" y="'+(y(F.budget)-6)+'" text-anchor="end" style="fill:var(--crit);font-weight:700">Anggaran '+jt(F.budget)+'</text>';
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(FC.now)+'" y2="'+y(FC.now)+'" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 4"/><text x="'+(L+6)+'" y="'+(y(FC.now)+14)+'" style="fill:var(--muted)">Harga terbaru '+jt(FC.now)+'</text>';
+  g+='<polyline fill="none" stroke="var(--green)" stroke-width="2.8" stroke-linejoin="round" points="'+weeks.map(r=>x(r.w)+','+y(r.m)).join(' ')+'"/>';
+  if(F.scen!=='dasar')g+='<polyline fill="none" stroke="var(--s3)" stroke-width="2.4" stroke-dasharray="5 4" points="'+weeks.map(r=>x(r.w)+','+y(pick(r))).join(' ')+'"/>';
+  weeks.forEach(r=>{g+='<circle cx="'+x(r.w)+'" cy="'+y(pick(r))+'" r="4.5" fill="'+(F.scen==='dasar'?'var(--green)':'var(--s3)')+'" stroke="var(--surface)" stroke-width="2"><title>M'+r.w+' · '+rp(pick(r))+' (kisaran '+rp(r.lo)+' – '+rp(r.hi)+')</title></circle>'});
+  $('fc-fan').innerHTML=svg(W,H,g,'Perkiraan total biaya belanja mingguan dengan kisaran')+'<div class="legend"><span><i style="background:var(--green)"></i>Perkiraan dasar</span><span><i style="background:var(--sage);height:10px;opacity:.5"></i>Kisaran wajar</span>'+(F.scen!=='dasar'?'<span><i style="background:var(--s3)"></i>Skenario '+F.scen+'</span>':'')+'</div>';
+}
+function drawStack(weeks){
+  const W=520,H=320,L=60,R=16,T=14,B=46,pw=W-L-R,ph=H-T-B,Hn=weeks.length;
+  const tot=weeks.map(r=>r.items.reduce((a,x)=>a+(F.scen==='pesimis'?x.hi:F.scen==='optimis'?x.lo:x.m),0)),yt=ticks(0,Math.max(...tot,F.budget)*1.05,5),y1=yt[yt.length-1];
+  const bw=Math.min(54,pw/Hn*.62),x=w=>L+pw*(w-.5)/Hn,y=v=>T+ph*(1-v/y1);
+  let g='';
+  yt.forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+jt(v)+'</text>'});
+  weeks.forEach(r=>{let acc=0;const cx=x(r.w);
+    r.items.forEach((it,i)=>{const v=F.scen==='pesimis'?it.hi:F.scen==='optimis'?it.lo:it.m;g+='<rect x="'+(cx-bw/2)+'" y="'+y(acc+v)+'" width="'+bw+'" height="'+Math.max(0,y(acc)-y(acc+v))+'" fill="'+COL[i]+'"><title>M'+r.w+' · '+ITEMS[i].n+': '+rp(v)+'</title></rect>';acc+=v});
+    g+='<text x="'+cx+'" y="'+(H-26)+'" text-anchor="middle">M'+r.w+'</text>';
+  });
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(F.budget)+'" y2="'+y(F.budget)+'" stroke="var(--crit)" stroke-width="1.6" stroke-dasharray="6 4"/>';
+  $('fc-stack').innerHTML=svg(W,H,g,'Komposisi biaya per bahan tiap minggu')+'<div class="legend">'+ITEMS.map((it,i)=>'<span><i style="background:'+COL[i]+'"></i>'+it.n+'</span>').join('')+'</div>';
+}
+function drawTornado(){
+  const rt=FC.rt,vol=FC.vol;
+  const rows=ITEMS.map((it,i)=>({n:it.n,v:qKg(i)*vol*rt[i]*it.base*.1,i})).sort((a,b)=>b.v-a.v);
+  const W=520,rowH=44,T=10,L=104,R=84,H=T+rows.length*rowH+30,pw=W-L-R,mid=L+pw/2,mx=rows[0].v||1;
+  let g='<line x1="'+mid+'" x2="'+mid+'" y1="'+T+'" y2="'+(H-26)+'" stroke="var(--muted)"/>';
+  rows.forEach((r,k)=>{const y=T+k*rowH,w=(pw/2)*r.v/mx;
+    g+='<text x="'+(L-10)+'" y="'+(y+rowH/2+3)+'" text-anchor="end" style="fill:var(--ink);font-weight:600;font-size:12.5px">'+r.n+'</text>'+
+    '<rect x="'+(mid-w)+'" y="'+(y+8)+'" width="'+w+'" height="'+(rowH-18)+'" fill="var(--green)" rx="4"><title>Harga turun 10%: hemat '+rp(r.v)+'</title></rect>'+
+    '<rect x="'+mid+'" y="'+(y+8)+'" width="'+w+'" height="'+(rowH-18)+'" fill="var(--s3)" rx="4"><title>Harga naik 10%: tambah '+rp(r.v)+'</title></rect>'+
+    '<text x="'+(mid+w+8)+'" y="'+(y+rowH/2+3)+'" style="fill:var(--ink);font-weight:700;font-size:12px">±'+rp(r.v)+'</text>'});
+  g+='<text x="'+(mid-8)+'" y="'+(H-8)+'" text-anchor="end" style="fill:var(--green-d);font-weight:700">Harga turun 10%</text><text x="'+(mid+8)+'" y="'+(H-8)+'" style="fill:var(--s3);font-weight:700">Harga naik 10%</text>';
+  $('fc-tornado').innerHTML=svg(W,H,g,'Dampak perubahan harga 10 persen tiap bahan terhadap biaya mingguan');
+}
+function drawHist(){
+  const H=F.H,dEnd=wkDay(H);
+  $('fc-hist').innerHTML=ITEMS.map((it,i)=>{
+    const W=300,Ht=170,L=44,R=10,T=12,B=26,pw=W-L-R,ph=Ht-B-T,d0=Math.min(0,it.pts[0][0]),span=dEnd-d0;
+    const f=[];for(let w=1;w<=H;w++)f.push([wkDay(w),fc(it.pts,wkDay(w))]);
+    const all=it.pts.map(p=>p[1]).concat(f.flatMap(q=>[q[1].lo,q[1].hi])),yt=ticks(Math.min(...all)*.98,Math.max(...all)*1.02,3),y0=yt[0],y1=yt[yt.length-1];
+    const x=d=>L+pw*(d-d0)/span,y=v=>T+ph*(1-(v-y0)/(y1-y0));
+    let g='';
+    yt.forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" text-anchor="end" style="font-size:10px">'+(v>=1000?fmt(v/1000,v%1000?1:0)+'k':v)+'</text>'});
+    g+='<polygon points="'+f.map(q=>x(q[0])+','+y(q[1].hi)).concat(f.slice().reverse().map(q=>x(q[0])+','+y(q[1].lo))).join(' ')+'" fill="'+COL[i]+'" fill-opacity=".18"/>';
+    g+='<polyline fill="none" stroke="'+COL[i]+'" stroke-width="2.2" points="'+it.pts.map(p=>x(p[0])+','+y(p[1])).join(' ')+'"/>';
+    g+='<polyline fill="none" stroke="'+COL[i]+'" stroke-width="2.2" stroke-dasharray="5 4" points="'+(it.pts.length?x(it.pts[it.pts.length-1][0])+','+y(it.pts[it.pts.length-1][1])+' ':'')+f.map(q=>x(q[0])+','+y(q[1].m)).join(' ')+'"/>';
+    it.pts.forEach(p=>{g+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3.2" fill="'+COL[i]+'"><title>Data: '+rp(p[1])+'</title></circle>'});
+    const end=f[f.length-1][1];
+    return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>'+it.n+'</b><span class="num sub">'+wkLabel(H)+': <b style="color:var(--ink)">'+rp(end.m)+'</b></span></div>'+svg(W,Ht,g,'Riwayat dan perkiraan harga '+it.n)+'</div>';
+  }).join('');
+}
+function initForecast(){
+  $('fch').addEventListener('input',e=>{F.H=+e.target.value;refresh()});
+  $('fcv').addEventListener('input',e=>{F.vol=+e.target.value;refresh()});
+  $('fcb').addEventListener('input',e=>{F.budget=Math.max(0,parseFloat(e.target.value)||0);refresh()});
+  $('fcs').addEventListener('change',e=>{F.save=e.target.checked;refresh()});
+  Array.prototype.forEach.call(document.querySelectorAll('#fc-scen button'),b=>b.addEventListener('click',()=>{F.scen=b.dataset.s;refresh()}));
+}
+function updateForecastCtl(){
+  $('fch_o').textContent=F.H+' minggu';$('fcv_o').textContent=(F.vol>0?'+':'')+F.vol+'%';
+  setIfIdle($('fcb'),F.budget);
+  Array.prototype.forEach.call(document.querySelectorAll('#fc-scen button'),b=>b.setAttribute('aria-pressed',b.dataset.s===F.scen?'true':'false'));
+}
+
+/* ================= REFRESH ================= */
+function refresh(){
+  updateHarga();renderRecs();renderBubble();renderBasket();
+  updateRuteCtl();renderPlan();
+  updateForecastCtl();renderForecast();
+  $('wh_o').textContent=G.wH+'%';$('wk_o').textContent=G.wK+'%';$('wj_o').textContent=G.wJ+'%';
+}
+initHarga();initRute();initForecast();refresh();
+})();
+
+</script>
+
+</body></html>
